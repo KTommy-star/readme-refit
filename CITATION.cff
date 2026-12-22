@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use readme-refit in your work, please cite it as below."
+type: software
+title: "readme-refit"
+abstract: "Author, refit and audit the README of an existing GitHub repository: content lock, 80 README art directions, transparent-canvas light/dark SVG, stdlib Python tools, templates."
+authors:
+  - name: "KTommy-star"
+version: 1.0.1
+date-released: 2026-12-18
+license: MIT
+repository-code: "https://github.com/KTommy-star/readme-refit"
+url: "https://ktommy-star.github.io/readme-refit/"
+keywords:
+  - agent-skill
+  - readme
+  - documentation
+  - github-markdown
+  - content-lock
+  - svg
+  - illustration

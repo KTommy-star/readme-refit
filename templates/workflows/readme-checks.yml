@@ -1,0 +1,33 @@
+name: README checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Inventory README (baseline fingerprint)
+        run: python3 scripts/readme_inventory.py README.md --json /tmp/readme-inventory.json
+      - name: Content lock (existing baseline must survive)
+        run: |
+          if [ -f docs/readme-baseline.json ]; then
+            python3 scripts/readme_inventory.py README.md --compare docs/readme-baseline.json --report /tmp/content-lock-report.md
+          else
+            echo "No docs/readme-baseline.json committed yet — skipping content lock comparison."
+          fi
+      - name: README audit (clear structure, quickstart, accessibility)
+        run: python3 scripts/check_readme.py README.md --type generic --min-score 60
+      - name: SVG asset QA (if any)
+        run: |
+          if [ -d assets/editorial ]; then
+            python3 scripts/svg_check.py assets/editorial
+          else
+            echo "No assets/editorial directory — skipping SVG QA."
+          fi

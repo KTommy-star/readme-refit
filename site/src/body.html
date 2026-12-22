@@ -1,0 +1,452 @@
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="readme-refit 页面顶部">
+      <span class="mark">{{ART:mark}}</span>
+      <span>readme-refit</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#atelier">工坊</a>
+      <a href="#method">方法</a>
+      <a href="#atlas">图鉴</a>
+      <a href="#start">安装</a>
+      <a href="#toolkit">工具箱</a>
+      <a href="#editions">版本</a>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" id="motionBtn" type="button" aria-pressed="false" title="暂停或继续页面动效">动效：开</button>
+      <button class="pill-btn" id="themeBtn" type="button" title="切换浅色 / 深色 / 跟随系统">主题：自动</button>
+      <a class="gh" href="https://github.com/KTommy-star/readme-refit">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="page-title">
+    <div class="wrap">
+      <h1 class="hero-title" id="page-title">readme-refit — 给已有 GitHub 仓库的 README 重新装帧</h1>
+      <div class="hero-art">{{ART:hero}}</div>
+      <div class="hero-copy">
+        <p class="lede">给已有 GitHub 仓库的 README 重新装帧：<b>原文、链接、代码、数字、截图一个不少、一个不改</b>，只重新排版、加目录、补 alt、加浅 / 深自适应 SVG 插画与少量真实徽章。最常用的是 REFIT；没有 README 用 DRAFT；只想看问题用 AUDIT。</p>
+        <div class="cta">
+          <a class="btn primary" href="#start">开始安装</a>
+          <a class="btn" href="#method">看五步方法</a>
+          <a class="btn ghost" href="https://github.com/KTommy-star/readme-refit#readme">README</a>
+        </div>
+        <ul class="facts" aria-label="关键数字">
+          <li><b>9</b><span>份手册<small>references/ · 规则与配方</small></span></li>
+          <li><b>80</b><span>种视觉方向<small>10 族 × 8 · 不是固定皮肤</small></span></li>
+          <li><b>15</b><span>份起手模板<small>5 骨架 / 3 文档 / 6 编辑 / 1 CI</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="atelier" aria-labelledby="h-atelier">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">01 · 工坊 The Atelier</span>
+        <h2 id="h-atelier">原文不动，页面提起来</h2>
+        <p><code>readme-refit</code> 是一个装在本地 Agent 里的独立 Skill：针对已有的 GitHub 仓库，重写或翻新 README。最常用的是 REFIT 模式——原文、链接、代码、数字、截图一个不少、一个不改，只重新排版、加目录、补 alt、加浅 / 深自适应 SVG 插画与少量真实徽章。</p>
+      </div>
+      <figure style="margin:0" data-reveal>
+        <div class="art-plate fox">{{ART:atelier}}</div>
+        <figcaption class="art-note">装帧工坊插画：左边 BEFORE 页面有六行原文，右边 AFTER 页面保留完全相同的六行原文，但有了主视觉、徽章和卡片；小狐狸装帧师在装订台前挥手，珊瑚色丝带把两页连起来。</figcaption>
+      </figure>
+
+      <div class="atelier-grid">
+        <div class="card sage fit-card" data-reveal>
+          <h3>适合</h3>
+          <ul>
+            <li>任何已有 GitHub 仓库（库 / CLI / 应用 / 数据集 / 模型 / 研究工具 / 模板 / 游戏 / 个人项目）</li>
+            <li>README 写作、保留原文的翻新、插图装帧与体检</li>
+          </ul>
+        </div>
+        <div class="card peri fit-card no" data-reveal>
+          <h3>不适合</h3>
+          <ul>
+            <li>从论文稿件搭整套 companion repo + 项目主页 + 数据层 + 宣发（用 <code>survey-repo-builder</code>）</li>
+            <li>改代码功能</li>
+            <li>伪造数据、徽章或截图</li>
+          </ul>
+        </div>
+      </div>
+
+      <blockquote class="quote-strip" data-reveal>一句话立场：<b>文案是产品，设计只是装帧。</b> 好看是加分项，不是主菜——任何让安装更远、首屏更挤、事实更模糊的「美化」都会被打回。</blockquote>
+
+      <div class="modes" data-reveal>
+        <div class="modes-head">
+          <h3>三种模式</h3>
+          <p>先确认要动原文的哪一层：REFIT 是默认模式，DRAFT 从零写，AUDIT 只读。</p>
+        </div>
+        <div class="mode-btns" role="group" aria-label="工作模式">
+          <button class="mode-btn" type="button" data-mode="refit" aria-pressed="true"><b>REFIT</b>保留原文的翻新</button>
+          <button class="mode-btn" type="button" data-mode="draft" aria-pressed="false"><b>DRAFT</b>没有 README 时从零写</button>
+          <button class="mode-btn" type="button" data-mode="audit" aria-pressed="false"><b>AUDIT</b>只读体检</button>
+        </div>
+        <div class="mode-panel" id="modePanel" aria-live="polite">
+          <p class="mode-title">REFIT · 保留原文的翻新（默认）</p>
+          <div class="mode-rows">
+            <div class="mode-row"><small>什么时候用</small><b><strong>已有 README</strong>，想美化 / 排版 / 加插图 / 整理徽章 / 深色适配</b></div>
+            <div class="mode-row"><small>文字规则</small><b><strong>内容锁</strong>：只做 P0 呈现 + P1 增量；P2 文本修改先征得同意</b></div>
+            <div class="mode-row"><small>主产物</small><b>新 README + 可选 <code>assets/editorial/*</code> + 内容锁与变更报告</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" aria-labelledby="h-method">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">02 · 方法 The Method</span>
+        <h2 id="h-method">五个工位，一条从现状到交付的流水线</h2>
+        <p>插画里的编号 01–05 与下方工位一一对应；每一站都有对应的脚本与手册，改的是呈现，不是原文。</p>
+      </div>
+      <figure style="margin:0" data-reveal>
+        <div class="art-plate sage">{{ART:pipeline}}</div>
+        <figcaption class="art-note">五站流水线：01 放大镜扫描仓库清单、02 给基线文档上锁、03 重排卡片结构、04 浏览器卡片与色卡画笔、05 核对清单与通过印章，由珊瑚色缝线串联。</figcaption>
+      </figure>
+
+      <div class="stations">
+        <article class="station" data-reveal>
+          <span class="no">01</span>
+          <h3>侦察</h3>
+          <span class="out">repo-brief.md · 评分</span>
+          <p>只读扫描仓库结构、manifest、命令候选、测试 / CI / License；给现有 README 打分并写 3 条诊断。</p>
+          <span class="refs">repo_scan.py</span>
+        </article>
+        <article class="station" data-reveal>
+          <span class="no">02</span>
+          <h3>锁原文</h3>
+          <span class="out">readme-baseline.json</span>
+          <p>动工前给原文做内容指纹：文本块、代码、链接、图片、行内代码、数字全部登记；之后任何缺失 / 改写都会被比对拦下。</p>
+          <span class="refs">readme_inventory.py</span>
+        </article>
+        <article class="station" data-reveal>
+          <span class="no">03</span>
+          <h3>调结构</h3>
+          <span class="out">目录 · 折叠 · 徽章行</span>
+          <p>只做不改字的处方：加目录、拆长文进 <code>&lt;details&gt;</code>、把安装提前、徽章收成一行（一枚不删）、补 alt、修正锚点。</p>
+          <span class="refs">refit-playbook.md</span>
+        </article>
+        <article class="station" data-reveal>
+          <span class="no">04</span>
+          <h3>加装帧</h3>
+          <span class="out">assets/editorial/*</span>
+          <p>从 80 种方向里选 1 主 + 1 对比；最多 1 张 hero + 2–3 张 spot；所有生成素材透明底、浅 / 深成对、文字转轮廓、0 外链。插画不挡安装，不伪造界面。</p>
+          <span class="refs">illustration-atlas.md</span>
+        </article>
+        <article class="station" data-reveal>
+          <span class="no">05</span>
+          <h3>验收</h3>
+          <span class="out">change-report.md</span>
+          <p>内容锁 MISSING = 0；评分不低于基线；SVG 0 error；真实 GitHub 浅 / 深 + 390px + 锚点全过；出 change-report.md。</p>
+          <span class="refs">check_readme.py</span>
+        </article>
+      </div>
+
+      <div class="hard-rules">
+        <h3>三条硬规则，优先级从高到低</h3>
+        <div class="hard-grid">
+          <div class="hard" data-reveal><span class="rank">01 · 门禁</span><b>原文保留是门禁</b><span>REFIT 里改写一个句子、删一个链接、动一个命令或数字，都会被 <code>readme_inventory.py</code> 判 FAIL；想改先走 P2 批准并逐条记录。原文没有 H1、没有 alt 这类「缺什么」可以 P1 增量补，但已有文字不动。</span></div>
+          <div class="hard" data-reveal><span class="rank">02 · 首屏</span><b>首屏先服务读者</b><span>H1 + 一句话 + 安装 / Quickstart 入口在首屏可见；插画只能放在这之后。装帧让 <code>QUICKSTART_POS</code> 变差，就删图。</span></div>
+          <div class="hard" data-reveal><span class="rank">03 · 证据</span><b>证据是原图，不是插画</b><span>真实截图、终端输出、图表原样保留并补 alt；编辑插画必须标明 non-evidence，不画假 UI / 假日志 / 假数字。</span></div>
+        </div>
+      </div>
+
+      <div class="outcome">
+        <figure style="margin:0" data-reveal>
+          <div class="art-plate sage">{{ART:closing}}</div>
+          <figcaption class="art-note">小狐狸装帧师向完成装帧的 README 浏览器卡片挥手，卡片上有书签带与通过印章。</figcaption>
+        </figure>
+        <div class="card fox" data-reveal>
+          <h3>走完五站之后</h3>
+          <ul class="checklist">
+            <li><span>内容锁 <code>MISSING = 0</code>：文本、代码、链接、图片、行内代码、数字一个不少</span></li>
+            <li><span>评分不低于基线：<code>check_readme.py</code> 的 100 分模型</span></li>
+            <li><span><code>svg_check.py</code> 0 error：含 XML、0 活字、无外链、<code>id</code> 唯一、透明底门禁</span></li>
+            <li><span>真实 GitHub 浅 / 深 + 390 px + 锚点全过，出一份 <code>change-report.md</code></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="atlas" aria-labelledby="h-atlas">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">03 · 图鉴 The Atlas</span>
+        <h2 id="h-atlas">80 种视觉方向，是一张菜单，不是固定皮肤</h2>
+        <p><code>references/illustration-atlas.md</code> 按 10 族 × 8 种收录了 80 种适合 README 的装帧方向。从仓库已有 logo、截图、终端主题取色，按仓库类型挑 3 个主候选，再选 1 个主方向 + 1 个对比方向。</p>
+      </div>
+      <figure style="margin:0" data-reveal>
+        <div class="art-plate fox">{{ART:atlas}}</div>
+        <figcaption class="art-note">六张挂签式风格卡：衬线 Aa、终端提示符、蓝图线稿、孔版叠色、像素爱心、植物图鉴，小狐狸装帧师拿着色卡指向它们。</figcaption>
+      </figure>
+
+      <div class="atlas-box" data-reveal>
+        <div class="atlas-fams" id="atlasFams" role="group" aria-label="视觉方向家族"></div>
+        <div class="atlas-meta" id="atlasMeta" aria-live="polite"></div>
+        <div class="atlas-grid" id="atlasGrid"></div>
+        <p class="atlas-foot">10 族：A 编辑与字体 · B 印刷与颜料 · C 线条与角色 · D 数字产品 · E 复古与互联网 · F 工艺与文化 · G 数据与系统 · H 实验与动感 · I README 原生做法 · J 品牌与发布。每族 8 种，共 80 种。</p>
+      </div>
+
+      <div class="palettes" data-reveal>
+        <div class="palette">
+          <h3>Cream &amp; Ink</h3>
+          <span>编辑 / 手作 / 工具 · A / B / F 族</span>
+          <div class="sw">
+            <i style="--c:#FFF8EC">#FFF8EC</i><i style="--c:#1B2A33">#1B2A33</i><i style="--c:#E8754F">#E8754F</i><i style="--c:#3F7D6A">#3F7D6A</i><i style="--c:#E6B45C">#E6B45C</i>
+          </div>
+        </div>
+        <div class="palette">
+          <h3>Paper &amp; Signal</h3>
+          <span>开发者 / 数据 / 产品 · D / G 族</span>
+          <div class="sw">
+            <i style="--c:#FFFFFF">#FFFFFF</i><i style="--c:#111827">#111827</i><i style="--c:#2563EB">#2563EB</i><i style="--c:#F59E0B">#F59E0B</i><i style="--c:#10B981">#10B981</i>
+          </div>
+        </div>
+        <div class="palette">
+          <h3>Night Lab</h3>
+          <span>深色 hero · AI / 创意 / 模型发布</span>
+          <div class="sw">
+            <i style="--c:#0E1A22">#0E1A22</i><i style="--c:#F3E7D3">#F3E7D3</i><i style="--c:#F2B45A">#F2B45A</i><i style="--c:#6FC3A7">#6FC3A7</i><i style="--c:#E98973">#E98973</i>
+          </div>
+        </div>
+      </div>
+
+      <div class="select-steps" data-reveal>
+        <div class="step-mini"><b>STEP 01</b>看仓库证据：已有 logo、产品截图、终端主题、品牌色是什么？从它们里面取色，不空降一套打架的配色。</div>
+        <div class="step-mini"><b>STEP 02</b>看读者任务：开发者扫命令偏 I01 / E01 / G 族；产品看截图偏 D / J / F 族；数据集 / 模型偏 G14 / G07 / I09；创意 / 游戏偏 C / E / H 族。</div>
+        <div class="step-mini"><b>STEP 03</b>看仓库个性：严谨基础设施走 Swiss / 终端 / 极简；温暖工具走编辑衬线 / 手绘 / Riso；酷炫实验走 Dark-Tech / Aurora；文化人文走 Wabi-Sabi / 水墨 / Art Deco。</div>
+        <div class="step-mini"><b>STEP 04</b>只能选 1 主 + 1 对比：主方向决定 hero 与字体气质，对比方向只出现在 1–2 个细节（编号、标签、分隔线、页尾）。</div>
+        <div class="step-mini"><b>STEP 05</b>先证明不添乱：去掉所有插图，README 是否仍完整、好读、安装更快？若不是，先修 README 再加图。</div>
+      </div>
+
+      <p class="note-line">Refit Fox 只是本仓库自己的案例：它属于图鉴里的 C03 / I08 做法，也是 <code>templates/editorial/</code> 的起始素材，不是所有仓库的默认画风。工具库可以走极简终端、后端服务可以走蓝图、数据集可以走数据营养标签——甚至 0 张插画也可能是最优解。</p>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="h-start">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">04 · 安装与使用 Start Here</span>
+        <h2 id="h-start">先锁原文，再动手装帧</h2>
+        <p>依赖：Python 3.9+（脚本只用标准库）与 <code>git</code>；自检纯标准库。写插画时用同一套生成器，字体轮廓需要 fontTools。</p>
+      </div>
+
+      <div class="start-grid">
+        <div style="display:grid;gap:18px;align-content:start">
+          <div class="code-card" data-reveal>
+            <div class="bar-top"><span class="dot p"></span><span class="dot y"></span><span class="dot c"></span><span>~/.workbuddy/skills/readme-refit</span></div>
+<pre><code><span class="c"># WorkBuddy（或任何读取 ~/.workbuddy/skills/ 的 Agent）</span>
+<span class="p">$</span> git clone https://github.com/KTommy-star/readme-refit.git \
+    ~/.workbuddy/skills/readme-refit
+
+<span class="c"># 其他支持 SKILL.md 的 Agent：放进它的 skills 目录即可</span>
+
+<span class="c"># 自检（纯标准库，Python 3.9+）</span>
+<span class="p">$</span> bash ~/.workbuddy/skills/readme-refit/scripts/selftest.sh
+<span class="c"># → SELFTEST OK</span></code></pre>
+            <div class="code-actions">
+              <button class="copy" type="button" data-copy="git clone https://github.com/KTommy-star/readme-refit.git ~/.workbuddy/skills/readme-refit">复制安装命令</button>
+              <button class="copy" type="button" data-copy="bash ~/.workbuddy/skills/readme-refit/scripts/selftest.sh">复制自检命令</button>
+            </div>
+          </div>
+
+          <div class="code-card" data-reveal>
+            <div class="bar-top"><span class="dot p"></span><span class="dot y"></span><span class="dot c"></span><span>对已有 README 做「保留原文」的翻新</span></div>
+<pre><code><span class="c"># 0. 侦察 + 评分 + 存档内容基线（编辑前必做）</span>
+<span class="p">$</span> python3 scripts/repo_scan.py . --out docs/repo-brief.md
+<span class="p">$</span> python3 scripts/check_readme.py README.md --type cli
+<span class="p">$</span> python3 scripts/readme_inventory.py README.md \
+    --json docs/readme-baseline.json
+
+<span class="c"># 1. 按 refit-playbook 的处方装帧（先做 P0/P1；P2 先列清单等确认）</span>
+
+<span class="c"># 2. 三道验收</span>
+<span class="p">$</span> python3 scripts/readme_inventory.py README.new.md \
+    --compare docs/readme-baseline.json --report docs/content-lock-report.md
+<span class="p">$</span> python3 scripts/check_readme.py README.new.md --type cli
+<span class="p">$</span> python3 scripts/svg_check.py assets/editorial</code></pre>
+            <div class="code-actions">
+              <button class="copy" type="button" data-copy="python3 scripts/repo_scan.py . --out docs/repo-brief.md
+python3 scripts/check_readme.py README.md --type cli
+python3 scripts/readme_inventory.py README.md --json docs/readme-baseline.json">复制基线命令</button>
+              <button class="copy" type="button" data-copy="python3 scripts/readme_inventory.py README.new.md --compare docs/readme-baseline.json --report docs/content-lock-report.md
+python3 scripts/check_readme.py README.new.md --type cli
+python3 scripts/svg_check.py assets/editorial">复制验收命令</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-side" data-reveal>
+          <div class="chips" aria-label="环境与依赖">
+            <span class="chip">Python 3.9+ 标准库</span>
+            <span class="chip">git</span>
+            <span class="chip">内容锁门禁</span>
+            <span class="chip">透明底门禁</span>
+            <span class="chip">80 种视觉方向</span>
+          </div>
+          <div class="note-box">
+            <b>开工前必做</b>：<code>repo_scan.py</code> 侦察 → <code>check_readme.py</code> 打分 → <code>readme_inventory.py --json</code> 存基线；改完必跑 <code>--compare</code>、<code>check_readme</code>、<code>svg_check</code> 三道验收，再出 <code>change-report.md</code>。
+          </div>
+          <div class="chips">
+            <a class="chip" href="https://github.com/KTommy-star/readme-refit/blob/main/SKILL.md">SKILL.md</a>
+            <a class="chip" href="https://github.com/KTommy-star/readme-refit#readme">README</a>
+            <a class="chip" href="https://github.com/KTommy-star/readme-refit/issues">反馈 Issue</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompts" data-reveal>
+        <h3>直接用自然语言触发</h3>
+        <p>把下面任意一句发给装了这份 skill 的 Agent，它会先侦察、锁基线，再按处方装帧与验收。</p>
+        <div class="prompt-grid">
+          <div class="prompt"><code>用 readme-refit 美化这个仓库的 README：原文、链接、代码和数字一个都不要改，只重排、加目录和插图。</code><button class="copy" type="button" data-copy="用 readme-refit 美化这个仓库的 README：原文、链接、代码和数字一个都不要改，只重排、加目录和插图。">复制</button></div>
+          <div class="prompt"><code>这个 README 太长了，把它整理成先安装、再用法、长参考折叠；文字别动，徽章收成一行但一个都别删。</code><button class="copy" type="button" data-copy="这个 README 太长了，把它整理成先安装、再用法、长参考折叠；文字别动，徽章收成一行但一个都别删。">复制</button></div>
+          <div class="prompt"><code>给这个没有 README 的仓库写一份：先扫仓库，命令和事实要能对上，不确定的列问题给我，别编。</code><button class="copy" type="button" data-copy="给这个没有 README 的仓库写一份：先扫仓库，命令和事实要能对上，不确定的列问题给我，别编。">复制</button></div>
+          <div class="prompt"><code>看看这个 README 有什么问题，打个分，先别改文件。</code><button class="copy" type="button" data-copy="看看这个 README 有什么问题，打个分，先别改文件。">复制</button></div>
+          <div class="prompt"><code>按 illustration-atlas 给这个 CLI 选一个终端卡 hero 和两张章节插图，浅深两版都要，别挡住安装。</code><button class="copy" type="button" data-copy="按 illustration-atlas 给这个 CLI 选一个终端卡 hero 和两张章节插图，浅深两版都要，别挡住安装。">复制</button></div>
+          <div class="prompt"><code>检查我改完的 README：用内容锁和评分脚本对比基线，深色和手机都看一眼，出 change report。</code><button class="copy" type="button" data-copy="检查我改完的 README：用内容锁和评分脚本对比基线，深色和手机都看一眼，出 change report。">复制</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="toolkit" aria-labelledby="h-toolkit">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">05 · 工具箱 The Toolkit</span>
+        <h2 id="h-toolkit">9 份手册 · 5 个脚本 · 15 份模板</h2>
+        <p>手册讲清规则与配方，脚本把「原文有没有被改」变成可验证门禁，模板给可以直接改造的起点——插画永远是可选的加分项。</p>
+      </div>
+
+      <div class="tabs" id="toolkitTabs" data-reveal>
+        <div class="tab-btns" role="group" aria-label="工具箱分类">
+          <button class="tab-btn" type="button" data-tab="refs" aria-pressed="true">references/<small>9 份手册</small></button>
+          <button class="tab-btn" type="button" data-tab="scripts" aria-pressed="false">scripts/<small>5 个文件</small></button>
+          <button class="tab-btn" type="button" data-tab="templates" aria-pressed="false">templates/<small>15 份模板</small></button>
+        </div>
+
+        <div class="tab-panel" id="panel-refs" data-panel="refs">
+          <h3>references/ <small>9 份手册 · 规则与配方</small></h3>
+          <p class="lead">从七步 REFIT 处方到 80 种 README 视觉方向，再到真实渲染验收。</p>
+          <ul class="items">
+            <li class="item"><span class="name">refit-playbook.md</span><span class="desc">REFIT 七步、不改原文的结构处方表、8 种常见 README 翻新路径、反模式</span></li>
+            <li class="item"><span class="name">content-lock.md</span><span class="desc">P0 / P1 / P2 改动分级、七类受保护内容、基线 / 比对 / 报告读法、P1 增量守则、P2 审批</span></li>
+            <li class="item"><span class="name">readme-authoring.md</span><span class="desc">DRAFT：仓库侦察、事实账本 A / B / C、一句话定位、通用骨架、命令 / 截图 / 徽章 / 许可规则</span></li>
+            <li class="item"><span class="name">copy-voice.md</span><span class="desc">语气与文案：句式模板、双语、无障碍文案、获批 P2 微编辑清单、禁用词</span></li>
+            <li class="item"><span class="name">readme-patterns.md</span><span class="desc">13 种仓库类型的首屏 / 必备章节 / 视觉方向；通用章节配方；长度节奏</span></li>
+            <li class="item"><span class="name">github-markdown-cookbook.md</span><span class="desc">GitHub 沙箱能力、<code>&lt;picture&gt;</code> 双主题、锚点 <code>user-content-</code> 坑、表格 / 代码 / Details、渲染校验</span></li>
+            <li class="item"><span class="name">illustration-atlas.md</span><span class="desc">80 种 README 视觉方向：10 族 × 8、选型矩阵、5 个示例、3 套配色、边界与来源</span></li>
+            <li class="item"><span class="name">svg-craft.md</span><span class="desc">手写 README SVG：资产 / 画布 / 预算、深浅 token、字体转轮廓、生成器结构、构图法与反模式</span></li>
+            <li class="item"><span class="name">visual-qa.md</span><span class="desc">两把尺子、100 分评分模型、真实渲染验收、10 秒人工自检、失败信号</span></li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="panel-scripts" data-panel="scripts" hidden>
+          <h3>scripts/ <small>5 个文件 · 4 个 Python 标准库脚本 + 1 个 shell 自检</small></h3>
+          <p class="lead">把「原文有没有被改」「SVG 合不合格」变成可复现的门禁。</p>
+          <ul class="items">
+            <li class="item"><span class="name">repo_scan.py</span><span class="desc">只读扫描仓库，输出 <code>repo-brief.md</code> / JSON：语言、manifest、命令、文档、测试 / CI、图片、README 结构</span></li>
+            <li class="item"><span class="name">readme_inventory.py</span><span class="desc">README 内容指纹（文本块 / 代码 / 链接 / 图片 / 行内代码 / 数字）；<code>--compare</code> 内容锁；<code>--fail-on-additions</code> 严格模式；<code>--report</code> 变更报告</span></li>
+            <li class="item"><span class="name">check_readme.py</span><span class="desc">100 分静态评分（首屏 20 / Quickstart 20 / 结构 15 / 视觉 15 / 无障碍 15 / 可信维护 15）+ PASS / WARN / FAIL；<code>--type</code>、<code>--min-score</code>、<code>--json</code></span></li>
+            <li class="item"><span class="name">svg_check.py</span><span class="desc">SVG 校验：XML、0 活字 / 字体属性、无外链 / 脚本、id 唯一、viewBox / title、预算、浅深配对、透明底门禁（全画布不透明背景矩形 = error，含 hero）</span></li>
+            <li class="item"><span class="name">selftest.sh</span><span class="desc">临时 fixture 跑通侦察 + 内容锁正反例 + 评分 + SVG 检查 → <code>SELFTEST OK</code></span></li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="panel-templates" data-panel="templates" hidden>
+          <h3>templates/ <small>15 份起手模板</small></h3>
+          <p class="lead">5 份 README 骨架、3 份工作文档、6 个编辑层文件（4 张卡，含浅 / 深成对）与 1 条 CI。</p>
+          <ul class="items">
+            <li class="item"><span class="name">README.library.md</span><span class="desc">README 骨架 · 库 / SDK</span></li>
+            <li class="item"><span class="name">README.cli.md</span><span class="desc">README 骨架 · 命令行工具</span></li>
+            <li class="item"><span class="name">README.app.md</span><span class="desc">README 骨架 · 应用 / 自托管</span></li>
+            <li class="item"><span class="name">README.dataset-model.md</span><span class="desc">README 骨架 · 数据集 / 模型</span></li>
+            <li class="item"><span class="name">README.research-tool.md</span><span class="desc">README 骨架 · 研究工具</span></li>
+            <li class="item"><span class="name">refit-brief.template.md</span><span class="desc">工作文档 · 翻新 brief</span></li>
+            <li class="item"><span class="name">illustration-brief.template.md</span><span class="desc">工作文档 · 插画 brief：1 主 + 1 对比方向</span></li>
+            <li class="item"><span class="name">change-report.template.md</span><span class="desc">工作文档 · P0 / P1 / P2 变更报告</span></li>
+            <li class="item"><span class="name">editorial/editorial-tokens.template.json</span><span class="desc">编辑层 · 深浅 token 起点</span></li>
+            <li class="item"><span class="name">editorial/adaptive-picture.template.html</span><span class="desc">编辑层 · <code>&lt;picture&gt;</code> 双主题片段</span></li>
+            <li class="item"><span class="name">editorial/svg-hero.template.svg（+ -dark）</span><span class="desc">编辑层 · hero 脚手架，浅 / 深 2 个</span></li>
+            <li class="item"><span class="name">editorial/svg-spot.template.svg（+ -dark）</span><span class="desc">编辑层 · 章节 spot 脚手架，浅 / 深 2 个</span></li>
+            <li class="item"><span class="name">workflows/readme-checks.yml</span><span class="desc">CI · PR 自动跑内容锁 / 评分 / SVG 检查</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="editions" aria-labelledby="h-editions">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">06 · 版本记录 Editions</span>
+        <h2 id="h-editions">从装帧工坊到独立 Skill</h2>
+        <p>每个版本都来自一次真实项目的返工与复盘；当前版本 1.0.1。</p>
+      </div>
+      <div class="editions">
+        <div class="edition" data-reveal><span class="ver">1.0.1</span><p>生成素材透明底规范：所有自绘 SVG（含 hero）必须透明画布、禁止全画布不透明背景矩形，卡片 / 底板内缩留透明边；<code>svg_check.py</code> 将全画布背景升级为 error 并加 selftest 反例；svg-craft / visual-qa / 图鉴与 README 同步</p></div>
+        <div class="edition" data-reveal><span class="ver">1.0</span><p>首个独立版本：REFIT / DRAFT / AUDIT 三模式；内容锁脚本（原文基线 + 前后比对 + 严格模式）；80 种 README 视觉方向图鉴；9 份手册；5 个标准库脚本；15 份模板（5 骨架 / 3 brief-report / 6 editorial / 1 CI）；Refit Fox 自适应插画 5 组 10 个 SVG + 2 组 starter。方法血统来自 <code>survey-repo-builder</code> 的编辑系统与证据保护实践，并针对「已有仓库 README」重新设计。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contribute" aria-labelledby="h-contribute">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">07 · 许可与反馈</span>
+        <h2 id="h-contribute">参与、引用与许可</h2>
+        <p>欢迎提 Issue 与新的视觉方向建议；转载、改编或二次分发请保留署名与仓库链接。</p>
+      </div>
+      <div class="trio">
+        <div class="card sage" data-reveal>
+          <h3>License · 许可</h3>
+          <p><b>代码与脚本</b>：MIT（见 LICENSE）</p>
+          <p><b>文档文本与原创插画</b>：CC BY 4.0（引用或改编请注明出处）；<b>Tomphie 品牌标志与签名除外，保留所有权利</b></p>
+          <p><b>字体</b>：Fraunces / Inter / JetBrains Mono，SIL OFL 1.1；仅用于生成轮廓，字体文件不入库</p>
+          <div class="chips">
+            <a class="chip" href="https://github.com/KTommy-star/readme-refit/blob/main/LICENSE">LICENSE</a>
+          </div>
+        </div>
+        <div class="card fox" data-reveal>
+          <h3>Citation · 引用</h3>
+          <blockquote class="cite">KTommy-star. (2026). <em>readme-refit: a README refit skill for existing GitHub repositories</em> (Version 1.0.1) [Computer software]. https://github.com/KTommy-star/readme-refit</blockquote>
+          <div class="chips">
+            <button class="copy" type="button" data-copy="KTommy-star. (2026). readme-refit: a README refit skill for existing GitHub repositories (Version 1.0.1) [Computer software]. https://github.com/KTommy-star/readme-refit">复制引用条目</button>
+          </div>
+        </div>
+        <div class="card peri" data-reveal>
+          <h3>Feedback · 反馈</h3>
+          <p>发现内容锁误判、评分漏项、脚本 bug、文档写错，或想补一种新的 README 视觉方向、提出改进建议，直接到 Issues 开一条即可——写清现象、复现步骤（或截图）与期望，不用讲究格式。</p>
+          <div class="chips">
+            <a class="chip" href="https://github.com/KTommy-star/readme-refit/issues">去 Issues 提一条 ↗</a>
+          </div>
+        </div>
+      </div>
+      <p class="note-line">与 <code>survey-repo-builder</code> 的分工：前者面向从论文稿件建仓库 + 项目主页 + 数据层 + 匿名合规 + 宣发；<code>readme-refit</code> 只面向已有 GitHub 仓库的 README。两者可以接力：先用 survey-repo-builder 建站，再用 readme-refit 单独精修仓库 README。原则不妥协：没有插画的 README 也可以是满分的 README。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo">{{ART:logo}}</div>
+    <p class="sign">Designed &amp; maintained by <b>Tomphie</b> · <a href="https://github.com/KTommy-star">KTommy-star</a></p>
+    <div class="links">
+      <a href="https://github.com/KTommy-star/readme-refit">GitHub 仓库</a>
+      <a href="https://github.com/KTommy-star/readme-refit#readme">README</a>
+      <a href="https://github.com/KTommy-star/readme-refit/blob/main/SKILL.md">SKILL.md</a>
+      <a href="https://github.com/KTommy-star/readme-refit/issues">Issues</a>
+      <a href="https://github.com/KTommy-star/readme-refit/blob/main/LICENSE">License</a>
+    </div>
+    <p class="fine">代码 MIT · 文档文本与原创插画 CC BY 4.0（署名 readme-refit · KTommy-star）。插画为原创 SVG，文字已转轮廓；Tomphie 品牌标志与签名为作者个人品牌资产、保留所有权利，不在 CC BY 4.0 范围内；字体 Fraunces / Inter / JetBrains Mono（SIL OFL 1.1）。Refit Fox 是 80 种 README 视觉方向中的案例之一，插画为编辑层示意。</p>
+  </div>
+</footer>
+
+<script type="application/json" id="atlasData">{{ATLAS_JSON}}</script>

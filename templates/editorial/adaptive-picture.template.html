@@ -1,0 +1,34 @@
+<!--
+  readme-refit · adaptive image snippets
+  Use <picture> ONLY for new editorial SVGs (light/dark pair). Existing real screenshots are content: keep them as-is.
+-->
+
+<!-- 1) Editoral hero (1 per README max): same canvas, light/dark pair, transparent or single card -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/hero-dark.svg">
+    <img src="assets/editorial/hero.svg" alt="Describe the scene and the real idea it maps to; mark it as an editorial illustration." width="100%">
+  </picture>
+</p>
+
+<!-- 2) Section spot illustration (transparent, 2–3 per README max; never between install heading and commands) -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/spot-dark.svg">
+    <img src="assets/editorial/spot.svg" alt="Editorial illustration: ... (non-evidence)." width="100%">
+  </picture>
+</p>
+
+<!-- 3) Existing real screenshot (content): keep the file; add alt if missing (P1, log it); set width; keep full-size link -->
+<p align="center">
+  <img src="assets/screenshots/app.png" alt="The dashboard after running the sample job: three completed rows and a green status badge." width="100%">
+</p>
+<p align="center"><sub>The dashboard after running the sample job. <a href="assets/screenshots/app.png">Open full size</a></sub></p>
+
+<!-- 4) Existing screenshot without dark variant: do NOT recolor it. If you have a real separate dark-mode capture, pair the two real captures: -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/app-dark.png">
+    <img src="assets/screenshots/app.png" alt="The same dashboard in the app's light theme." width="100%">
+  </picture>
+</p>

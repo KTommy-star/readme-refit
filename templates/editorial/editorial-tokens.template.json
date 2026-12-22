@@ -1,0 +1,70 @@
+{
+  "schema": "readme-refit/editorial-tokens/v1.0",
+  "style": "The Refit Fox starter — cream paper, ink teal, terracotta fox, sage apron, apricot accents",
+  "note": "Starter tokens only. Derive the real palette from the target repo's own logo/screenshots/theme; replace values and keep one meaning per color. Never apply these to real screenshots or evidence images.",
+  "color": {
+    "light": {
+      "page": "#FFFFFF",
+      "paper": "#FFF9EF",
+      "paper-raised": "#FFFCF4",
+      "ink": "#17343C",
+      "detail": "#17343C",
+      "muted": "#665F55",
+      "line": "#DED3C0",
+      "accent-a": "#E8754F",
+      "accent-b": "#3F7D6A",
+      "accent-c": "#EFB35C",
+      "accent-d": "#9DB8CE",
+      "ground": "#E7DCC8"
+    },
+    "dark": {
+      "page": "#0D1117",
+      "paper": "#13252B",
+      "paper-raised": "#1B3138",
+      "ink": "#F2E7D4",
+      "detail": "#17343C",
+      "muted": "#B8AF9F",
+      "line": "#34494F",
+      "accent-a": "#F28C68",
+      "accent-b": "#76B79F",
+      "accent-c": "#F2C576",
+      "accent-d": "#A7C0DA",
+      "ground": "#0A1318"
+    }
+  },
+  "typography": {
+    "display": "Fraunces, Georgia, 'Times New Roman', serif",
+    "text": "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+    "scale": {
+      "display-xl": "clamp(2.5rem, 6vw, 4.5rem)",
+      "h2": "clamp(1.5rem, 2.6vw, 2rem)",
+      "body": "1.0625rem",
+      "small": "0.875rem",
+      "label": "0.8125rem"
+    },
+    "measure": "68ch"
+  },
+  "shape": {
+    "stroke-outline": 3.2,
+    "stroke-inner": 2.0,
+    "radius-sm": 8,
+    "radius-md": 16,
+    "radius-lg": 24,
+    "radius-card": 34,
+    "spacing": [4, 8, 12, 16, 24, 32, 48, 64]
+  },
+  "layout": {
+    "readmeColumnPx": 880,
+    "mobilePx": 390,
+    "canvasWide": 1200,
+    "canvasSpotHeight": [260, 380]
+  },
+  "budgets": {
+    "heroSvgKB": 180,
+    "spotSvgKB": 60,
+    "totalEditorialKB": 400,
+    "maxContentImagesOver1_2MB": 0,
+    "badgesRecommended": [2, 8]
+  }
+}
