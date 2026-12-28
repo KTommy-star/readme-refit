@@ -212,7 +212,7 @@ $('preview').onclick = (e) => {
   if (!section || !frame.contains(section)) {
     const label = a.textContent.trim().toLowerCase()
     const matches = [...frame.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(
-      (h) => h.textContent.trim().toLowerCase() === label,
+      (h) => h.dataset.heading?.toLowerCase() === label,
     )
     if (!label || matches.length !== 1) return notify('预览中未找到此锚点。')
     section = matches[0]

@@ -66,6 +66,7 @@ function scan(text) {
       const label = textOf(tokens[i + 1].children).trim()
       const id = slugger.slug(label)
       t.attrSet('id', 'refit-' + id)
+      t.attrSet('data-heading', label)
       if (t.level === 0) headings.push({ label, level: +t.tag[1], id, line: t.map[0], end: t.map[1] })
     }
     if (t.type === 'fence' || t.type === 'code_block') {

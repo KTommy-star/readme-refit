@@ -41,3 +41,10 @@ test('keeps a hand-written contents list, flags unmatched preview anchors and ig
   }
   assert.equal((await refit('# Demo\n\n~~~\n## Contents\n~~~\n## Topic\n', options)).tocCount, 1)
 })
+
+test('preview heading lookup ignores badges while keeping the original link intact', async () => {
+  const input = '## Contents\n\n- [Topic](#topic--)\n\n## Topic [![badge](img.png)](url)\n'
+  const result = await refit(input, { depth: 2, art: 'none' })
+  assert.match(result.preview, /data-heading="Topic"/)
+  assert.equal(result.output, input)
+})
