@@ -1,22 +1,11 @@
 #!/usr/bin/env python3
-"""Build the self-contained readme-refit project page.
-
-    python3 site/src/build_site.py            # write site/index.html
-    python3 site/src/build_site.py --check    # verify site/index.html matches a rebuild
-
-Inputs
-    site/src/style.css   page CSS (paper / ink / terracotta / sage tokens)
-    site/src/body.html   page markup with {{ART:name}} placeholders
-    site/src/app.js      theme toggle, motion pause, copy buttons, tabs, atlas explorer
-    assets/*.svg         inline light + dark illustration pairs (Refit Fox bindery)
-    references/illustration-atlas.md   80 art directions -> {{ATLAS_JSON}}
-
-Everything is inlined: the built page makes no external requests except links.
-"""
+"""Build the landing page and same-origin, theme-aware artwork under site/art/."""
 from __future__ import annotations
 
 import argparse
-import base64
+import shutil
+import html
+from xml.etree import ElementTree
 import hashlib
 import json
 import re
@@ -50,22 +39,31 @@ def read(p: Path) -> str:
     return p.read_text(encoding="utf-8")
 
 
-def strip_xml_decl(svg: str) -> str:
-    return re.sub(r"^\s*<\?xml[^>]*\?>\s*", "", svg).strip()
-
-
 def art_block(name: str) -> str:
     light, dark = ART[name]
-    if light.endswith(".png"):
-        l_b64 = base64.b64encode((ROOT / light).read_bytes()).decode("ascii")
-        d_b64 = base64.b64encode((ROOT / dark).read_bytes()).decode("ascii")
-        img = '<img src="data:image/png;base64,{}" alt="Tomphie" style="display:block;width:100%;height:auto">'
-        return (f'<span class="art only-light">{img.format(l_b64)}</span>'
-                f'<span class="art only-dark">{img.format(d_b64)}</span>')
-    l_svg = strip_xml_decl(read(ROOT / light))
-    d_svg = strip_xml_decl(read(ROOT / dark))
-    return (f'<span class="art only-light">{l_svg}</span>'
-            f'<span class="art only-dark">{d_svg}</span>')
+    if light.endswith('.svg'):
+        svg = ElementTree.parse(ROOT / light).getroot()
+        w, h = svg.attrib['viewBox'].split()[-2:]
+        alt = html.escape(svg.attrib.get('aria-label', ''))
+    else:
+        import struct
+        w, h = struct.unpack('>II', (ROOT / light).read_bytes()[16:24])
+        alt = 'Tomphie' if name == 'logo' else ''
+    loading = 'fetchpriority="high"' if name == 'hero' else ('loading="lazy"' if name != 'mark' else '')
+    return (
+        f'<picture class="art" data-art>'
+        f'<source media="(prefers-color-scheme: dark)" srcset="art/{Path(dark).name}">'
+        f'<img src="art/{Path(light).name}" alt="{alt}" width="{w}" height="{h}" decoding="async" {loading}>'
+        f'</picture>'
+    )
+
+
+def stage_art() -> None:
+    target = SITE / 'art'
+    target.mkdir(exist_ok=True)
+    for pair in ART.values():
+        for path in pair[:2]:
+            shutil.copyfile(ROOT / path, target / Path(path).name)
 
 
 def first_sentence(text: str, limit: int = 64) -> str:
@@ -130,7 +128,6 @@ def build() -> str:
     if re.search(r"\{\{[A-Z_]+}}", body):
         raise SystemExit("unresolved placeholder")
 
-    favicon = base64.b64encode((ROOT / "assets/tomphie-icon.png").read_bytes()).decode("ascii")
     head = f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -141,7 +138,7 @@ def build() -> str:
 <link rel="canonical" href="{SITE_URL}">
 <meta name="theme-color" content="#FFF9EF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#13252B" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" href="data:image/png;base64,{favicon}">
+<link rel="icon" type="image/png" href="art/tomphie-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="readme-refit">
 <meta property="og:title" content="{TITLE}">
@@ -193,6 +190,7 @@ def main() -> int:
             return 1
         print(f"site/index.html  {size_kb:.1f} KB  md5 {digest}  SITE CHECK OK")
         return 0
+    stage_art()
     target.write_text(out, encoding="utf-8")
     print(f"site/index.html  {size_kb:.1f} KB  md5 {digest}")
     return 0

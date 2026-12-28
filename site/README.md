@@ -1,10 +1,10 @@
 # readme-refit 项目主页
 
-单文件静态站，部署在 GitHub Pages：<https://ktommy-star.github.io/readme-refit/>
+静态站，部署在 GitHub Pages：<https://ktommy-star.github.io/readme-refit/>
 
 ## 形态
 
-- `index.html` — 唯一产物：CSS、JS、6 组插画（浅 / 深）、80 种视觉方向数据与 favicon 全部内联，运行时不请求任何外部资源，只保留指向 GitHub 的链接。
+- 主页保留内嵌样式与交互，插画从同源 art/ 目录按主题和视口加载。
 - `og-cover.png` — 1280 × 640 社交分享卡（`og:image` / `twitter:image`），由深色 banner 居中放在深色页面底上导出。
 - `src/` — 构建源：`style.css`、`body.html`、`app.js`、`build_site.py`、`make_og.py`（不随站点发布）。
 
@@ -31,15 +31,26 @@
 - 菜单锚点 `scroll-margin-top: 96px` 不被 66 px 粘性顶栏遮挡；`skip link`、`aria-pressed`、`aria-live`、键盘可达的关注样式。
 - 390 px 真视口 `scrollWidth = 390`，无横向溢出；窄屏 Hero 显示可见的 H1（桌面端由 banner 承担标题）；打印隐藏顶栏、按钮并展开全部面板与图鉴。
 
+## 浏览器工具
+
+[在线使用](https://ktommy-star.github.io/readme-refit/tool/)
+
+在线版提供三套双主题插画和目录。保存包中含原文、内容锁与检查报告。每次均以原始 UTF-8 文件为基线，对比移除新增区块后的内容。
+
+文件在浏览器中处理。页面和运行依赖由本站提供。工具源码在 `tool/`，构建脚本按锁文件生成 `tool/vendor/` 和组件许可。建议用 Node.js 24，从仓库根目录运行。
+
 ## 构建
 
 ```bash
+npm ci --prefix site/src --ignore-scripts
+npm run build --prefix site/src
+node --test site/src/tool.test.mjs
 python3 site/src/build_site.py            # 写入 site/index.html（同时解析 illustration-atlas.md）
 python3 site/src/build_site.py --check    # 校验产物与源一致
 python3 site/src/make_og.py               # 重新导出 site/og-cover.png（需 rsvg-convert）
 ```
 
-`body.html` 用 `{{ART:hero}}` / `{{ART:atelier}}` / `{{ART:pipeline}}` / `{{ART:atlas}}` / `{{ART:closing}}` / `{{ART:logo}}` / `{{ART:mark}}` 占位，构建时从 `assets/` 读入浅 / 深 SVG 并内联；`{{ATLAS_JSON}}` 由 `references/illustration-atlas.md` 的 10 族 × 8 行解析生成。改了 `assets/src/` 的插画后依次运行 `python3 assets/src/build_art.py` 与 `python3 site/src/build_site.py`。
+构建脚本从项目的原始素材生成同源插画和主页。请在修改页面源文件后重新生成。
 
 ## 部署
 

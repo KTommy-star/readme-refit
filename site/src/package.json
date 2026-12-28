@@ -1,0 +1,14 @@
+{
+  "name": "readme-refit-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node vendor.mjs"
+  },
+  "devDependencies": {
+    "fflate": "0.8.4",
+    "markdown-it": "15.2.2",
+    "github-slugger": "2.0.0",
+    "esbuild": "0.28.2"
+  }
+}

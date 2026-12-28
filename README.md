@@ -25,6 +25,8 @@
 
 ---
 
+**[在浏览器中在线装帧 →](https://ktommy-star.github.io/readme-refit/tool/)**　粘贴或选择 Markdown，检查原文、生成目录和双主题插画，下载完整文件包。文件由当前设备处理，无需登录。
+
 ## The Atelier · 这是什么
 
 `readme-refit` 是一个装在本地 Agent 里的独立 Skill：**针对已有的 GitHub 仓库，重写或翻新 README**。最常用的是 **REFIT** 模式——原文、链接、代码、数字、截图一个不少、一个不改，只重新排版、加目录、补 alt、加浅/深自适应 SVG 插画与少量真实徽章；没有 README 时，用 **DRAFT** 模式只基于仓库事实写一份可信的新 README；只想看问题就用 **AUDIT**。
