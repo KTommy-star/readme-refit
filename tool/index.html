@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN" data-key="rrf-theme">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="保留原文，生成目录与深浅两套插画，检查改动后一起打包。文件仅在浏览器内处理。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>README 装帧 · readme-refit</title>
+  <link rel="icon" href="../art/tomphie-icon.png">
+  <link rel="canonical" href="https://ktommy-star.github.io/readme-refit/tool/">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="tool.css">
+  <link rel="modulepreload" href="ui.js">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到工具</a>
+  <header><div class="wrap bar">
+    <a href="../" class="brand" title="返回项目主页"><img src="../art/tomphie-icon.png" alt="" width="29" height="29">readme-refit</a>
+    <nav aria-label="项目导航"><a href="../">项目主页</a><a class="home" href="https://ktommy-star.github.io/personal-website-tomphie/notes/#skills">更多工具</a><button type="button" id="theme">自动</button></nav>
+  </div></header>
+  <main class="wrap" id="main">
+    <div class="intro">
+      <div><h1>README 装帧</h1><p>保留原文，生成目录与深浅两套插画，检查改动后一起打包。</p></div>
+      <span class="local"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>文件仅在本机处理</span>
+    </div>
+    <noscript>请在浏览器启用 JavaScript 以使用此工具。</noscript>
+    <section class="panel controls between" aria-label="装帧设置">
+      <div class="row">
+        <label class="button">打开 README<input id="file" class="sr-only" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain"></label>
+        <button id="example">载入示例</button>
+        <button id="clear">清空</button>
+      </div>
+      <div class="row">
+        <label>目录<select id="depth"><option value="2">二级标题</option><option value="3">含三级标题</option><option value="0">不添加</option></select></label>
+        <label>插画<select id="art"><option value="book">装帧小狐</option><option value="orbit">星轨</option><option value="branch">分支</option><option value="none">不添加</option></select></label>
+        <button class="primary" id="pack">下载完整 ZIP ↓</button>
+      </div>
+    </section>
+    <div class="spread">
+      <section id="source" class="panel stack">
+        <div class="between"><h2><label for="original">原始 Markdown</label></h2><span id="count" class="hint mono"></span></div>
+        <textarea id="original" spellcheck="false" autocapitalize="off" placeholder="在这里粘贴 Markdown，或拖入 README.md 文件。"></textarea>
+        <p class="hint" id="inputHint">这里的内容作为比对基线。导入文件时保留原来的换行符和 UTF-8 字节。</p>
+      </section>
+      <section class="panel stack output">
+        <div class="between">
+          <div class="row" id="views" role="group" aria-label="输出视图">
+            <button aria-pressed="true" data-view="preview">预览</button>
+            <button aria-pressed="false" data-view="markdown">源码</button>
+            <button aria-pressed="false" data-view="audit">体检</button>
+          </div>
+          <button id="variant" title="切换预览底色">深色预览</button>
+        </div>
+        <article class="page" id="preview" aria-label="README 排版预览" tabindex="0"></article>
+        <textarea readonly id="markdown" aria-label="生成的 Markdown" spellcheck="false" hidden></textarea>
+        <div id="audit" class="page" hidden tabindex="0"></div>
+        <div class="between">
+          <span id="summary" class="hint" role="status">正在读取标题…</span>
+          <div class="row">
+            <button id="copy">复制源码</button>
+            <button id="md">下载 .md</button>
+            <button id="report" hidden>下载体检报告</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="panel stack lock">
+      <div class="between"><h2>原文核对</h2><strong id="lock" class="mono" role="status"></strong></div>
+      <div class="metrics" id="metrics"></div>
+      <p class="hint" id="changes"></p>
+    </section>
+    <details class="help"><summary>如何使用结果？</summary>
+      <p>完整 ZIP 包含 README、所选插画的浅色及深色 SVG、原始文件、内容核对记录与体检报告。将 README.md 与 assets 一起放进仓库，保留已有资源。原文中引用的图片不会随包复制。</p>
+      <p>预览不会请求外部图片、跟踪链接或运行 HTML，站内目录可点击。体检只分析 Markdown 静态结构，外部网址和仓库文件是否存在需另行核实。若原文已有目录或封面，可关闭相应选项。</p>
+    </details>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/KTommy-star/readme-refit">GitHub 源码 ↗</a>
+    <a href="vendor/licenses.txt" target="_blank" rel="noopener">组件许可</a>
+    <span>Tomphie</span>
+  </footer>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

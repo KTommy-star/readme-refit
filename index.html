@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>readme-refit — 给已有 GitHub 仓库的 README 重新装帧 · Agent Skill</title>
+<meta name="description" content="给已有 GitHub 仓库的 README 重新装帧：原文、链接、代码、数字、截图一个不少、一个不改，只重新排版、加目录、补 alt、加浅/深自适应 SVG 插画与少量真实徽章。9 份手册、80 种 README 视觉方向、5 个标准库脚本、15 份模板。">
+<link rel="canonical" href="https://ktommy-star.github.io/readme-refit/">
+<meta name="theme-color" content="#FFF9EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13252B" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="art/tomphie-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="readme-refit">
+<meta property="og:title" content="readme-refit — 给已有 GitHub 仓库的 README 重新装帧 · Agent Skill">
+<meta property="og:description" content="给已有 GitHub 仓库的 README 重新装帧：原文、链接、代码、数字、截图一个不少、一个不改，只重新排版、加目录、补 alt、加浅/深自适应 SVG 插画与少量真实徽章。9 份手册、80 种 README 视觉方向、5 个标准库脚本、15 份模板。">
+<meta property="og:url" content="https://ktommy-star.github.io/readme-refit/">
+<meta property="og:image" content="https://ktommy-star.github.io/readme-refit/og-cover.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="readme-refit — 给已有 GitHub 仓库的 README 重新装帧 · Agent Skill">
+<meta name="twitter:description" content="给已有 GitHub 仓库的 README 重新装帧：原文、链接、代码、数字、截图一个不少、一个不改，只重新排版、加目录、补 alt、加浅/深自适应 SVG 插画与少量真实徽章。9 份手册、80 种 README 视觉方向、5 个标准库脚本、15 份模板。">
+<meta name="twitter:image" content="https://ktommy-star.github.io/readme-refit/og-cover.png">
+<meta name="citation_title" content="readme-refit: keep the copy, lift the page — a README refit skill for existing GitHub repositories">
+<meta name="citation_author" content="KTommy-star">
+<meta name="citation_publication_date" content="2026/12/21">
+<meta name="citation_abstract_html_url" content="https://ktommy-star.github.io/readme-refit/">
+<meta name="citation_keywords" content="agent skill; README; content lock; documentation; illustration; GitHub">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"readme-refit","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.0.1","license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/KTommy-star/readme-refit","url":"https://ktommy-star.github.io/readme-refit/","description":"给已有 GitHub 仓库的 README 重新装帧：原文、链接、代码、数字、截图一个不少、一个不改，只重新排版、加目录、补 alt、加浅/深自适应 SVG 插画与少量真实徽章。9 份手册、80 种 README 视觉方向、5 个标准库脚本、15 份模板。","author":{"@type":"Person","name":"KTommy-star","url":"https://github.com/KTommy-star"}}
+</script>
+<script>(function(){try{var t=localStorage.getItem('rrf-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();document.documentElement.classList.add('js');</script>
+<style>
+/* readme-refit 项目主页 — The Refit Fox bindery
+   Tokens mirror assets/README.md (paper / ink / terracotta / sage / butter / periwinkle).
+   Dark block appears twice: OS preference (auto) and the manual toggle. Not an inversion. */
+
+:root {
+  color-scheme: light;
+  --bg: #fff9ef;
+  --bg-2: #fbefdd;
+  --panel: #fffcf5;
+  --panel-2: #f7ebd7;
+  --ink: #17343c;
+  --ink-2: #2f4b54;
+  --muted: #5d7379;
+  --hair: #e6d3b8;
+  --fox: #e8754f;
+  --fox-deep: #b84f2d;
+  --fox-soft: #fbe2d6;
+  --on-fox: #fff9ef;
+  --sage: #3f7d6a;
+  --sage-deep: #2c6353;
+  --sage-soft: #dcebe3;
+  --on-sage: #fff9ef;
+  --saffron: #efb35c;
+  --saffron-deep: #94601c;
+  --saffron-soft: #fbe8c8;
+  --butter: #f6dfa8;
+  --butter-soft: #fbf1d6;
+  --peri: #a9c2d6;
+  --peri-deep: #3f5f85;
+  --peri-soft: #e4eef5;
+  --code-bg: #17343c;
+  --code-fg: #fff6e6;
+  --code-dim: #a9c2d6;
+  --code-key: #f0a58f;
+  --topbar: rgba(255, 249, 239, 0.88);
+  --ring: #3f7d6a;
+  --link: #2c6353;
+  --link-hover: #b84f2d;
+  --display: "Fraunces", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", "Noto Serif SC", serif;
+  --text: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f1f24;
+    --bg-2: #13252b;
+    --panel: #13252b;
+    --panel-2: #1b3239;
+    --ink: #f2e7d4;
+    --ink-2: #d8ccb9;
+    --muted: #b3aa99;
+    --hair: #2c4349;
+    --fox: #f28c68;
+    --fox-deep: #f5a487;
+    --fox-soft: #3a2622;
+    --on-fox: #1a1410;
+    --sage: #76b79f;
+    --sage-deep: #96ccb5;
+    --sage-soft: #1b3834;
+    --on-sage: #0f1f24;
+    --saffron: #f2c576;
+    --saffron-deep: #f5d28f;
+    --saffron-soft: #3a3021;
+    --butter: #eed18f;
+    --butter-soft: #2c2a21;
+    --peri: #9fbbd2;
+    --peri-deep: #b9cee0;
+    --peri-soft: #1c2e3d;
+    --code-bg: #0a171b;
+    --code-fg: #f2e7d4;
+    --code-dim: #9fbbd2;
+    --code-key: #f28c68;
+    --topbar: rgba(15, 31, 36, 0.86);
+    --ring: #76b79f;
+    --link: #96ccb5;
+    --link-hover: #f5a487;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1f24;
+  --bg-2: #13252b;
+  --panel: #13252b;
+  --panel-2: #1b3239;
+  --ink: #f2e7d4;
+  --ink-2: #d8ccb9;
+  --muted: #b3aa99;
+  --hair: #2c4349;
+  --fox: #f28c68;
+  --fox-deep: #f5a487;
+  --fox-soft: #3a2622;
+  --on-fox: #1a1410;
+  --sage: #76b79f;
+  --sage-deep: #96ccb5;
+  --sage-soft: #1b3834;
+  --on-sage: #0f1f24;
+  --saffron: #f2c576;
+  --saffron-deep: #f5d28f;
+  --saffron-soft: #3a3021;
+  --butter: #eed18f;
+  --butter-soft: #2c2a21;
+  --peri: #9fbbd2;
+  --peri-deep: #b9cee0;
+  --peri-soft: #1c2e3d;
+  --code-bg: #0a171b;
+  --code-fg: #f2e7d4;
+  --code-dim: #9fbbd2;
+  --code-key: #f28c68;
+  --topbar: rgba(15, 31, 36, 0.86);
+  --ring: #76b79f;
+  --link: #96ccb5;
+  --link-hover: #f5a487;
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 420px at 12% -90px, var(--bg-2), transparent 70%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 16.5px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg { max-width: 100%; }
+a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--link-hover); }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 8px; }
+::selection { background: var(--butter); color: var(--ink); }
+
+.wrap { width: min(1120px, 100% - 44px); margin-inline: auto; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--ink); color: var(--bg); font-weight: 700;
+  padding: 8px 14px; border-radius: 10px; text-decoration: none; transition: top .15s ease;
+}
+.skip:focus { top: 12px; }
+
+picture[data-art] { display: block; }
+.nav a.tool-entry { color: var(--link); font-weight: 800; text-decoration: underline; text-underline-offset: 5px; }
+
+.art img { display: block; width: 100%; height: auto; }
+
+/* ---------- scroll progress ---------- */
+.progress {
+  position: fixed; left: 0; top: 0; height: 2px; width: 0; z-index: 60;
+  background: linear-gradient(90deg, var(--fox), var(--saffron), var(--sage));
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--topbar);
+  -webkit-backdrop-filter: blur(12px) saturate(1.25);
+  backdrop-filter: blur(12px) saturate(1.25);
+  border-bottom: 2px solid var(--ink);
+}
+.bar { display: flex; align-items: center; gap: 16px; height: 66px; }
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: -0.01em;
+  color: var(--ink); text-decoration: none; white-space: nowrap;
+}
+.brand:hover { color: var(--ink); }
+.brand .mark {
+  width: 36px; height: 36px; flex: none; border-radius: 10px;
+  background: var(--panel); border: 2px solid var(--ink);
+  display: grid; place-items: center; overflow: hidden;
+}
+.brand .mark .art { width: 30px; height: 30px; }
+.brand .mark .art img { width: 30px; height: 30px; }
+.nav { display: flex; align-items: center; gap: 2px; margin-left: auto; flex-wrap: nowrap; }
+.nav a {
+  padding: 7px 11px; border-radius: 10px; font-size: 14.5px; font-weight: 650;
+  color: var(--ink-2); text-decoration: none; white-space: nowrap;
+}
+.nav a:hover { background: var(--panel-2); color: var(--ink); }
+.nav a.active { color: var(--ink); background: var(--fox-soft); box-shadow: inset 0 -2px 0 var(--fox); }
+.tools { display: flex; align-items: center; gap: 8px; }
+.pill-btn {
+  font: 650 13px/1 var(--text); color: var(--ink);
+  background: var(--panel); border: 2px solid var(--ink); border-radius: 10px;
+  padding: 8px 11px; cursor: pointer; white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--peri);
+}
+.pill-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--peri); }
+.pill-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--peri); }
+.gh {
+  font: 700 13.5px/1 var(--mono); padding: 9px 14px; border-radius: 10px;
+  background: var(--fox); color: var(--on-fox); text-decoration: none;
+  border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--sage); white-space: nowrap;
+}
+.gh:hover { color: var(--on-fox); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--sage); }
+@media (max-width: 1040px) {
+  .nav { display: none; }
+  .tools { margin-left: auto; }
+}
+
+/* ---------- hero ---------- */
+.hero { padding: 26px 0 4px; position: relative; }
+.hero-art { position: relative; }
+.hero-art .art img { border-radius: 26px; }
+.hero-copy { text-align: center; margin-top: 24px; }
+.hero-title {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.hero-copy .lede {
+  max-width: 51em; margin: 0 auto 22px; font-size: 19px; line-height: 1.75; color: var(--ink-2);
+}
+.hero-copy .lede b { color: var(--ink); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 700 15.5px/1 var(--text); text-decoration: none;
+  padding: 13px 20px; border-radius: 14px;
+  background: var(--panel); color: var(--ink); border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--peri);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { color: var(--ink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--peri); }
+.btn:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--peri); }
+.btn.primary { background: var(--fox); color: var(--on-fox); box-shadow: 4px 4px 0 var(--sage); }
+.btn.primary:hover { color: var(--on-fox); box-shadow: 6px 6px 0 var(--sage); }
+.btn.ghost { background: transparent; box-shadow: 4px 4px 0 var(--saffron); }
+.btn.ghost:hover { color: var(--ink); box-shadow: 6px 6px 0 var(--saffron); }
+
+.facts {
+  list-style: none; padding: 0; margin: 30px auto 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 880px;
+}
+.facts li {
+  display: flex; align-items: center; gap: 14px; justify-content: flex-start;
+  background: var(--panel); border: 2px solid var(--ink); border-radius: 18px;
+  padding: 12px 16px; text-align: left; box-shadow: 5px 5px 0 var(--saffron);
+}
+.facts li:nth-child(2) { box-shadow: 5px 5px 0 var(--fox); }
+.facts li:nth-child(3) { box-shadow: 5px 5px 0 var(--sage); }
+.facts b {
+  font-family: var(--display); font-weight: 700; font-size: 36px; line-height: 1; color: var(--ink);
+  flex: none; font-variant-numeric: lining-nums tabular-nums;
+}
+.facts li:nth-child(1) b { color: var(--sage-deep); }
+.facts li:nth-child(2) b { color: var(--fox-deep); }
+.facts li:nth-child(3) b { color: var(--saffron-deep); }
+.facts span { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); font-weight: 600; }
+.facts span small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; }
+
+/* ---------- section chrome ---------- */
+main { display: block; }
+section { scroll-margin-top: 96px; padding: 64px 0 8px; }
+.sec-head { max-width: 880px; margin-bottom: 24px; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 650 13px/1 var(--mono); letter-spacing: .02em;
+  color: var(--fox-deep); margin-bottom: 12px;
+}
+.kicker::before {
+  content: ""; width: 12px; height: 14px; flex: none; background: var(--fox);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+}
+h2 {
+  font-family: var(--display); font-weight: 700; font-size: clamp(30px, 3.8vw, 44px);
+  line-height: 1.16; margin: 0 0 12px; letter-spacing: -0.015em;
+}
+.sec-head p { margin: 0; color: var(--ink-2); font-size: 16.8px; }
+.sec-head code, .card p code, .item code, .mode-row b code { font-family: var(--mono); font-size: .88em; background: var(--panel-2); border-radius: 6px; padding: 1px 6px; }
+
+.art-plate {
+  background: var(--panel); border: 2px solid var(--ink); border-radius: 24px;
+  padding: 14px 11px; box-shadow: 7px 7px 0 var(--saffron);
+}
+.art-plate.fox { box-shadow: 7px 7px 0 var(--fox); }
+.art-plate.sage { box-shadow: 7px 7px 0 var(--sage); }
+.art-plate.peri { box-shadow: 7px 7px 0 var(--peri); }
+.art-note { margin: 10px 2px 0; font-size: 13px; color: var(--muted); }
+
+/* ---------- cards ---------- */
+.card {
+  background: var(--panel); border: 2px solid var(--ink); border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--saffron); padding: 22px 24px; position: relative;
+}
+.card.fox { box-shadow: 6px 6px 0 var(--fox); }
+.card.sage { box-shadow: 6px 6px 0 var(--sage); }
+.card.peri { box-shadow: 6px 6px 0 var(--peri); }
+.card h3 { font-family: var(--display); font-size: 23px; margin: 0 0 6px; line-height: 1.25; letter-spacing: -0.01em; }
+.card p { margin: 0 0 10px; color: var(--ink-2); font-size: 15.6px; }
+.card p:last-child { margin-bottom: 0; }
+
+/* bookmark ribbon used on a few featured cards */
+.ribbon-card::before {
+  content: ""; position: absolute; right: 22px; top: -12px; width: 16px; height: 30px;
+  background: var(--fox); border: 2px solid var(--ink); border-top: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+}
+
+/* ---------- atelier ---------- */
+.atelier-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 24px; align-items: stretch; margin-top: 22px; }
+.fit-card { display: flex; flex-direction: column; gap: 10px; }
+.fit-card h3 { font-size: 21px; }
+.fit-card ul { margin: 0; padding-left: 1.15em; color: var(--ink-2); font-size: 15px; }
+.fit-card li { margin-bottom: 4px; }
+.fit-card li::marker { color: var(--sage-deep); }
+.fit-card.no li::marker { color: var(--fox-deep); }
+
+.quote-strip {
+  margin-top: 22px; padding: 16px 20px; border-left: 5px solid var(--fox);
+  background: var(--fox-soft); border-radius: 0 16px 16px 0; font-size: 16px; line-height: 1.7; color: var(--ink-2);
+}
+.quote-strip b { color: var(--ink); }
+
+.modes {
+  margin-top: 24px; background: var(--panel); border: 2px solid var(--ink); border-radius: 22px;
+  box-shadow: 6px 6px 0 var(--sage); padding: 22px 24px;
+}
+.modes-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 14px; }
+.modes-head h3 { font-family: var(--display); font-size: 24px; margin: 0; }
+.modes-head p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.mode-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.mode-btn {
+  cursor: pointer; display: inline-flex; align-items: baseline; gap: 8px;
+  font: 700 14.5px/1 var(--text); color: var(--ink);
+  background: var(--panel-2); border: 2px solid var(--ink); border-radius: 12px 12px 8px 8px;
+  padding: 12px 15px 11px; box-shadow: 3px 3px 0 var(--peri);
+}
+.mode-btn b { font: 700 13px/1 var(--mono); color: var(--fox-deep); }
+.mode-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--peri); }
+.mode-btn[aria-pressed="true"] { background: var(--fox); color: var(--on-fox); box-shadow: 3px 3px 0 var(--sage); }
+.mode-btn[aria-pressed="true"] b { color: var(--on-fox); }
+.mode-panel {
+  margin-top: 16px; border: 2px dashed var(--hair); border-radius: 16px; padding: 16px 18px;
+  background: var(--panel-2);
+}
+.mode-panel .mode-title { font-family: var(--display); font-size: 21px; margin: 0 0 10px; }
+.mode-rows { display: grid; gap: 10px; }
+.mode-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.mode-row small { font: 650 12px/1.4 var(--mono); color: var(--muted); }
+.mode-row b { font-size: 15px; font-weight: 650; color: var(--ink-2); }
+.mode-row b strong { color: var(--ink); }
+
+/* ---------- method ---------- */
+.stations { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 22px; align-items: stretch; }
+.station {
+  background: var(--panel); border: 2px solid var(--ink); border-radius: 18px; padding: 16px 15px;
+  box-shadow: 4px 4px 0 var(--tint, var(--saffron)); display: flex; flex-direction: column; gap: 6px;
+}
+.station:nth-child(1) { --tint: var(--sage); }
+.station:nth-child(2) { --tint: var(--saffron); }
+.station:nth-child(3) { --tint: var(--fox); }
+.station:nth-child(4) { --tint: var(--peri); }
+.station:nth-child(5) { --tint: var(--butter); }
+.station .no {
+  font: 700 12.5px/1 var(--mono); color: var(--bg); background: var(--ink);
+  width: 34px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+}
+.station h3 { font-family: var(--display); font-size: 20px; margin: 4px 0 0; line-height: 1.25; }
+.station .out { font: 650 12px/1.45 var(--mono); color: var(--fox-deep); overflow-wrap: anywhere; }
+.station p { margin: 2px 0 0; font-size: 13.8px; line-height: 1.62; color: var(--ink-2); }
+.station .refs { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--hair); font: 500 11.5px/1.5 var(--mono); color: var(--muted); }
+
+.hard-rules { margin-top: 20px; }
+.hard-rules h3 { font-family: var(--display); font-size: 22px; margin: 0 0 10px; }
+.hard-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.hard {
+  background: var(--panel); border: 2px solid var(--ink); border-radius: 16px; padding: 14px 16px;
+  box-shadow: 4px 4px 0 var(--tint, var(--saffron));
+}
+.hard:nth-child(1) { --tint: var(--fox); }
+.hard:nth-child(2) { --tint: var(--sage); }
+.hard:nth-child(3) { --tint: var(--peri); }
+.hard .rank { font: 700 12px/1 var(--mono); color: var(--fox-deep); }
+.hard b { display: block; font-family: var(--display); font-size: 19px; color: var(--ink); margin: 4px 0 4px; }
+.hard span { font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+
+.outcome { display: grid; grid-template-columns: .92fr 1.08fr; gap: 24px; align-items: center; margin-top: 24px; }
+.outcome .card h3 { font-size: 22px; }
+.checklist { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.checklist li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14.8px; line-height: 1.6; color: var(--ink-2); }
+.checklist li::before {
+  content: "✓"; flex: none; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--sage); color: var(--on-sage); border: 2px solid var(--ink);
+  display: grid; place-items: center; font: 700 11px/1 var(--mono); margin-top: 2px;
+}
+.checklist li code { font-family: var(--mono); font-size: .86em; background: var(--panel-2); border-radius: 5px; padding: 0 5px; }
+
+/* ---------- atlas ---------- */
+.atlas-box {
+  margin-top: 22px; background: var(--panel); border: 2px solid var(--ink); border-radius: 22px;
+  box-shadow: 6px 6px 0 var(--fox); padding: 20px 22px;
+}
+.atlas-fams { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.fam-btn {
+  cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+  font: 650 13.5px/1 var(--text); color: var(--ink);
+  background: var(--panel-2); border: 2px solid var(--ink); border-radius: 10px; padding: 9px 11px;
+}
+.fam-btn b { font: 700 12.5px/1 var(--mono); color: var(--fox-deep); }
+.fam-btn:hover { background: var(--butter-soft); }
+.fam-btn[aria-pressed="true"] { background: var(--sage); color: var(--on-sage); box-shadow: 2px 2px 0 var(--ink); }
+.fam-btn[aria-pressed="true"] b { color: var(--on-sage); }
+.atlas-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 12px; }
+.atlas-meta h3 { font-family: var(--display); font-size: 23px; margin: 0; }
+.atlas-meta span { font: 600 13px/1.4 var(--mono); color: var(--muted); }
+.atlas-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.dir {
+  background: var(--panel-2); border: 2px solid var(--ink); border-radius: 14px; padding: 12px 13px;
+  display: flex; flex-direction: column; gap: 5px; min-height: 148px;
+}
+.dir .top { display: flex; align-items: baseline; gap: 8px; }
+.dir .id { font: 700 12px/1 var(--mono); color: var(--on-fox); background: var(--fox); border: 1.5px solid var(--ink); border-radius: 7px; padding: 4px 5px; flex: none; }
+.dir h4 { font-family: var(--display); font-size: 17px; line-height: 1.3; margin: 0; }
+.dir .en { font: 600 11px/1.35 var(--mono); color: var(--muted); }
+.dir p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+.dir .ref { margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--hair); font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+.atlas-foot { margin: 14px 2px 0; font-size: 13.5px; color: var(--muted); }
+
+.palettes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.palette { background: var(--panel); border: 2px solid var(--ink); border-radius: 16px; padding: 13px 15px; box-shadow: 4px 4px 0 var(--peri); }
+.palette h3 { font-family: var(--display); font-size: 19px; margin: 0 0 2px; }
+.palette > span { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 9px; }
+.sw { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw i { display: inline-flex; align-items: center; gap: 6px; font: 600 11.5px/1 var(--mono); font-style: normal; color: var(--ink-2); }
+.sw i::before { content: ""; width: 18px; height: 18px; border-radius: 6px; border: 2px solid var(--ink); background: var(--c); }
+
+.select-steps { margin-top: 18px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.step-mini { background: var(--butter-soft); border: 2px solid var(--ink); border-radius: 14px; padding: 11px 12px; font-size: 13.4px; line-height: 1.55; color: var(--ink-2); }
+.step-mini b { display: block; font: 700 12px/1.2 var(--mono); color: var(--sage-deep); margin-bottom: 4px; }
+
+/* ---------- toolkit tabs ---------- */
+.tabs { margin-top: 22px; }
+.tab-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.tab-btn {
+  cursor: pointer; font: 700 14.5px/1 var(--text); color: var(--ink);
+  background: var(--panel); border: 2px solid var(--ink); border-radius: 12px; padding: 11px 14px;
+  box-shadow: 3px 3px 0 var(--peri);
+}
+.tab-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--peri); }
+.tab-btn[aria-pressed="true"] { background: var(--sage); color: var(--on-sage); box-shadow: 3px 3px 0 var(--fox); }
+.tab-btn small { font: 650 12px/1 var(--mono); opacity: .82; margin-left: 6px; }
+.tab-panel { margin-bottom: 18px; }
+.tab-panel > h3 { display: flex; align-items: baseline; gap: 10px; font-family: var(--display); font-size: 24px; margin: 0 0 4px; }
+.tab-panel > h3 small { font: 600 13px/1 var(--mono); color: var(--muted); }
+.tab-panel > p.lead { margin: 0 0 14px; color: var(--ink-2); font-size: 15px; }
+.items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.item {
+  background: var(--panel); border: 2px solid var(--ink); border-radius: 14px; padding: 11px 13px;
+  display: grid; gap: 3px; align-content: start; box-shadow: 3px 3px 0 var(--saffron-soft);
+}
+.item .name { font: 700 13px/1.45 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+.item .desc { font-size: 13.6px; line-height: 1.6; color: var(--ink-2); }
+.items.tri { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* ---------- install ---------- */
+.start-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 24px; align-items: stretch; margin-top: 22px; }
+.code-card {
+  background: var(--code-bg); color: var(--code-fg); border: 2px solid var(--ink); border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--fox); overflow: hidden;
+}
+.code-card .bar-top { display: flex; align-items: center; gap: 7px; padding: 11px 16px; border-bottom: 1px solid rgba(255, 255, 255, .16); }
+.code-card .dot { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #17343c; }
+.code-card .dot.p { background: var(--fox); }
+.code-card .dot.y { background: var(--butter); }
+.code-card .dot.c { background: var(--peri); }
+.code-card .bar-top span { margin-left: auto; font: 600 12px/1 var(--mono); color: var(--code-dim); }
+.code-card pre { margin: 0; padding: 16px 18px 18px; font: 500 13px/1.8 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.code-card pre .c { color: var(--code-dim); }
+.code-card pre .p { color: var(--code-key); }
+.code-card pre .x { color: var(--butter); }
+.code-actions { display: flex; gap: 9px; padding: 0 16px 16px; flex-wrap: wrap; }
+.start-side { display: grid; gap: 14px; align-content: start; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: 650 12.5px/1 var(--mono); padding: 8px 11px; border-radius: 10px;
+  border: 2px solid var(--ink); background: var(--panel); box-shadow: 2px 2px 0 var(--peri);
+  color: var(--ink); text-decoration: none;
+}
+a.chip:hover { color: var(--ink); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--peri); }
+.note-box {
+  background: var(--butter-soft); border: 2px solid var(--ink); border-radius: 16px; padding: 14px 16px;
+  font-size: 14.5px; line-height: 1.68; color: var(--ink-2); box-shadow: 4px 4px 0 var(--saffron);
+}
+.note-box b { color: var(--ink); }
+
+.prompts { margin-top: 22px; }
+.prompts h3 { font-family: var(--display); font-size: 24px; margin: 0 0 4px; }
+.prompts > p { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; }
+.prompt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.prompt {
+  display: flex; align-items: center; gap: 10px; background: var(--panel); border: 2px solid var(--ink);
+  border-radius: 14px; padding: 10px 12px 10px 14px; box-shadow: 3px 3px 0 var(--saffron-soft);
+}
+.prompt code { flex: 1 1 auto; font: 500 13px/1.6 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+.prompt .copy { flex: none; }
+
+.copy {
+  font: 650 12px/1 var(--text); color: #17343c; background: #f6dfa8;
+  border: 2px solid var(--ink); border-radius: 9px; padding: 7px 10px; cursor: pointer; white-space: nowrap;
+}
+.copy:hover { background: #e8754f; color: #17343c; }
+.copy:active { transform: translateY(1px); }
+
+/* ---------- editions ---------- */
+.editions { display: grid; gap: 10px; margin-top: 22px; }
+.edition {
+  display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: baseline;
+  background: var(--panel); border: 2px solid var(--ink); border-radius: 14px; padding: 12px 16px;
+  box-shadow: 3px 3px 0 var(--saffron-soft);
+}
+.edition .ver { font: 700 14px/1 var(--mono); color: var(--fox-deep); }
+.edition p { margin: 0; font-size: 14.2px; line-height: 1.68; color: var(--ink-2); }
+.edition:first-child { background: var(--butter-soft); box-shadow: 4px 4px 0 var(--saffron); }
+.edition:first-child .ver { color: var(--sage-deep); }
+
+/* ---------- contribute ---------- */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 22px; align-items: stretch; }
+.trio .card { display: flex; flex-direction: column; }
+.trio .card .chips { margin-top: auto; padding-top: 12px; }
+.cite {
+  margin: 0 0 12px; padding: 12px 14px; border-left: 4px solid var(--fox);
+  background: var(--panel-2); border-radius: 0 12px 12px 0; font-size: 14px; line-height: 1.65; color: var(--ink-2);
+}
+.cite em { font-style: normal; color: var(--ink); font-weight: 600; }
+.note-line { margin: 18px 2px 0; font-size: 14px; color: var(--muted); }
+
+/* ---------- footer ---------- */
+footer { margin-top: 68px; border-top: 2px solid var(--ink); background: var(--bg-2); padding: 34px 0 28px; }
+.foot { display: grid; gap: 12px; justify-items: center; text-align: center; }
+.foot .logo { width: min(260px, 70vw); }
+.foot .logo svg { display: block; width: 100%; height: auto; }
+.foot .sign { font-size: 14px; color: var(--ink-2); margin: 0; }
+.foot .sign b { color: var(--ink); }
+.foot .links { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; font-size: 14px; font-weight: 650; }
+.foot .fine { font-size: 12.5px; color: var(--muted); max-width: 74ch; margin: 0; }
+
+/* ---------- motion ---------- */
+.motion-paused *, .motion-paused *::before, .motion-paused *::after {
+  animation-play-state: paused !important; transition: none !important;
+}
+html.js [data-reveal] { opacity: 0; transform: translateY(10px); }
+html.js [data-reveal].in { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s ease; }
+html.js [data-reveal].in:nth-child(2) { transition-delay: .05s; }
+html.js [data-reveal].in:nth-child(3) { transition-delay: .1s; }
+html.js [data-reveal].in:nth-child(4) { transition-delay: .15s; }
+html.js [data-reveal].in:nth-child(5) { transition-delay: .2s; }
+html.motion-paused [data-reveal] { opacity: 1; transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  html.js [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1000px) {
+  .stations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .atlas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .select-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hard-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .atelier-grid, .start-grid, .trio, .outcome { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr; max-width: 520px; }
+  .items, .items.tri { grid-template-columns: 1fr; }
+  .prompt-grid { grid-template-columns: 1fr; }
+  .palettes { grid-template-columns: 1fr; }
+  .bar { gap: 10px; }
+  .brand span { font-size: 17px; }
+  .outcome .art-plate { order: -1; }
+}
+@media (max-width: 640px) {
+  .brand span { display: none; }
+  .bar { height: 60px; gap: 8px; }
+  .tools { gap: 6px; }
+  .pill-btn { padding: 7px 9px; font-size: 12px; }
+  .gh { padding: 7px 10px; font-size: 12px; }
+  .stations { grid-template-columns: 1fr; }
+  .select-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .wrap { width: min(1120px, 100% - 28px); }
+  section { padding-top: 48px; }
+  .hero-title {
+    position: static; width: auto; height: auto; margin: 0 auto 12px; clip: auto; overflow: visible;
+    white-space: normal; font-family: var(--display); font-size: 23px; line-height: 1.3;
+    letter-spacing: -0.01em; color: var(--ink); max-width: 22em;
+  }
+  .hero-copy .lede { font-size: 17px; }
+  .card, .modes, .atlas-box { padding: 16px; border-radius: 18px; box-shadow: 4px 4px 0 var(--saffron); }
+  .card.fox { box-shadow: 4px 4px 0 var(--fox); }
+  .card.sage { box-shadow: 4px 4px 0 var(--sage); }
+  .card.peri { box-shadow: 4px 4px 0 var(--peri); }
+  .art-plate { padding: 8px 6px; border-radius: 18px; box-shadow: 4px 4px 0 var(--saffron); }
+  .art-plate.fox { box-shadow: 4px 4px 0 var(--fox); }
+  .art-plate.sage { box-shadow: 4px 4px 0 var(--sage); }
+  .art-plate.peri { box-shadow: 4px 4px 0 var(--peri); }
+  .atlas-grid { grid-template-columns: 1fr; }
+  .dir { min-height: 0; }
+  .mode-row { grid-template-columns: 1fr; gap: 2px; }
+  .edition { grid-template-columns: 1fr; gap: 4px; }
+  .brand .mark { width: 32px; height: 32px; }
+  .brand .mark .art, .brand .mark .art img { width: 26px; height: 26px; }
+}
+
+/* ---------- print ---------- */
+@media print {
+  .topbar, .progress, .cta, .copy, .code-actions, .mode-btns, .tab-btns, .atlas-fams { display: none !important; }
+  body { background: #fff; color: #111; }
+  .card, .art-plate, .code-card, .station, .hard, .edition, .modes, .atlas-box, .note-box, .palette { box-shadow: none !important; }
+  html.js [data-reveal] { opacity: 1 !important; transform: none !important; }
+  section { break-inside: avoid; padding-top: 20px; }
+  .tab-panel { display: block !important; }
+  .atlas-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="readme-refit 页面顶部">
+      <span class="mark"><picture class="art" data-art><source media="(prefers-color-scheme: dark)" srcset="art/tomphie-icon-dark.png"><img src="art/tomphie-icon.png" alt="" width="480" height="480" decoding="async" ></picture></span>
+      <span>readme-refit</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a class="tool-entry" href="tool/">在线使用</a>
+      <a href="#atelier">工坊</a>
+      <a href="#method">方法</a>
+      <a href="#atlas">图鉴</a>
+      <a href="#start">安装</a>
+      <a href="#toolkit">工具箱</a>
+      <a href="#editions">版本</a>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" id="motionBtn" type="button" aria-pressed="false" title="暂停或继续页面动效">动效：开</button>
+      <button class="pill-btn" id="themeBtn" type="button" title="切换浅色 / 深色 / 跟随系统">主题：自动</button>
+      <a class="gh" href="https://github.com/KTommy-star/readme-refit">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="page-title">
+    <div class="wrap">
+      <h1 class="hero-title" id="page-title">readme-refit — 给已有 GitHub 仓库的 README 重新装帧</h1>
+      <div class="hero-art"><picture class="art" data-art><source media="(prefers-color-scheme: dark)" srcset="art/banner-dark.svg"><img src="art/banner.svg" alt="README Refit — a reusable skill, version 1.0.1. Keep the copy, lift the page. Nine reference manuals, eighty README art directions and five stdlib scripts, with the Refit Fox bookbinder on the right." width="1200" height="312" decoding="async" fetchpriority="high"></picture></div>
+      <div class="hero-copy">
+        <p class="lede">给已有 GitHub 仓库的 README 重新装帧：<b>原文、链接、代码、数字、截图一个不少、一个不改</b>，只重新排版、加目录、补 alt、加浅 / 深自适应 SVG 插画与少量真实徽章。最常用的是 REFIT；没有 README 用 DRAFT；只想看问题用 AUDIT。</p>
+        <div class="cta">
+          <a class="btn primary" href="tool/">在线装帧 →</a>
+          <a class="btn" href="#start">开始安装</a>
+          <a class="btn" href="#method">看五步方法</a>
+          <a class="btn ghost" href="https://github.com/KTommy-star/readme-refit#readme">README</a>
+        </div>
+        <ul class="facts" aria-label="关键数字">
+          <li><b>9</b><span>份手册<small>references/ · 规则与配方</small></span></li>
+          <li><b>80</b><span>种视觉方向<small>10 族 × 8 · 不是固定皮肤</small></span></li>
+          <li><b>15</b><span>份起手模板<small>5 骨架 / 3 文档 / 6 编辑 / 1 CI</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="atelier" aria-labelledby="h-atelier">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">01 · 工坊 The Atelier</span>
+        <h2 id="h-atelier">原文不动，页面提起来</h2>
+        <p><code>readme-refit</code> 是一个装在本地 Agent 里的独立 Skill：针对已有的 GitHub 仓库，重写或翻新 README。最常用的是 REFIT 模式——原文、链接、代码、数字、截图一个不少、一个不改，只重新排版、加目录、补 alt、加浅 / 深自适应 SVG 插画与少量真实徽章。</p>
+      </div>
+      <figure style="margin:0" data-reveal>
+        <div class="art-plate fox"><picture class="art" data-art><source media="(prefers-color-scheme: dark)" srcset="art/refit-dark.svg"><img src="art/refit.svg" alt="The Refit Fox at a bindery table between two README pages: the plain BEFORE sheet and the styled AFTER sheet share the exact same six text lines, showing the copy is unchanged while layout and illustration are added. Coral ribbon, books, thread spool, scissors and a seal sit on the table." width="1200" height="412" decoding="async" loading="lazy"></picture></div>
+        <figcaption class="art-note">装帧工坊插画：左边 BEFORE 页面有六行原文，右边 AFTER 页面保留完全相同的六行原文，但有了主视觉、徽章和卡片；小狐狸装帧师在装订台前挥手，珊瑚色丝带把两页连起来。</figcaption>
+      </figure>
+
+      <div class="atelier-grid">
+        <div class="card sage fit-card" data-reveal>
+          <h3>适合</h3>
+          <ul>
+            <li>任何已有 GitHub 仓库（库 / CLI / 应用 / 数据集 / 模型 / 研究工具 / 模板 / 游戏 / 个人项目）</li>
+            <li>README 写作、保留原文的翻新、插图装帧与体检</li>
+          </ul>
+        </div>
+        <div class="card peri fit-card no" data-reveal>
+          <h3>不适合</h3>
+          <ul>
+            <li>从论文稿件搭整套 companion repo + 项目主页 + 数据层 + 宣发（用 <code>survey-repo-builder</code>）</li>
+            <li>改代码功能</li>
+            <li>伪造数据、徽章或截图</li>
+          </ul>
+        </div>
+      </div>
+
+      <blockquote class="quote-strip" data-reveal>一句话立场：<b>文案是产品，设计只是装帧。</b> 好看是加分项，不是主菜——任何让安装更远、首屏更挤、事实更模糊的「美化」都会被打回。</blockquote>
+
+      <div class="modes" data-reveal>
+        <div class="modes-head">
+          <h3>三种模式</h3>
+          <p>先确认要动原文的哪一层：REFIT 是默认模式，DRAFT 从零写，AUDIT 只读。</p>
+        </div>
+        <div class="mode-btns" role="group" aria-label="工作模式">
+          <button class="mode-btn" type="button" data-mode="refit" aria-pressed="true"><b>REFIT</b>保留原文的翻新</button>
+          <button class="mode-btn" type="button" data-mode="draft" aria-pressed="false"><b>DRAFT</b>没有 README 时从零写</button>
+          <button class="mode-btn" type="button" data-mode="audit" aria-pressed="false"><b>AUDIT</b>只读体检</button>
+        </div>
+        <div class="mode-panel" id="modePanel" aria-live="polite">
+          <p class="mode-title">REFIT · 保留原文的翻新（默认）</p>
+          <div class="mode-rows">
+            <div class="mode-row"><small>什么时候用</small><b><strong>已有 README</strong>，想美化 / 排版 / 加插图 / 整理徽章 / 深色适配</b></div>
+            <div class="mode-row"><small>文字规则</small><b><strong>内容锁</strong>：只做 P0 呈现 + P1 增量；P2 文本修改先征得同意</b></div>
+            <div class="mode-row"><small>主产物</small><b>新 README + 可选 <code>assets/editorial/*</code> + 内容锁与变更报告</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" aria-labelledby="h-method">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">02 · 方法 The Method</span>
+        <h2 id="h-method">五个工位，一条从现状到交付的流水线</h2>
+        <p>插画里的编号 01–05 与下方工位一一对应；每一站都有对应的脚本与手册，改的是呈现，不是原文。</p>
+      </div>
+      <figure style="margin:0" data-reveal>
+        <div class="art-plate sage"><picture class="art" data-art><source media="(prefers-color-scheme: dark)" srcset="art/pipeline-dark.svg"><img src="art/pipeline.svg" alt="Five numbered stations of README Refit: 01 scan the repository, 02 lock the existing content, 03 rearrange structure, 04 add editorial SVG, 05 verify with diff and seal. Stitched coral thread connects them." width="1200" height="386" decoding="async" loading="lazy"></picture></div>
+        <figcaption class="art-note">五站流水线：01 放大镜扫描仓库清单、02 给基线文档上锁、03 重排卡片结构、04 浏览器卡片与色卡画笔、05 核对清单与通过印章，由珊瑚色缝线串联。</figcaption>
+      </figure>
+
+      <div class="stations">
+        <article class="station" data-reveal>
+          <span class="no">01</span>
+          <h3>侦察</h3>
+          <span class="out">repo-brief.md · 评分</span>
+          <p>只读扫描仓库结构、manifest、命令候选、测试 / CI / License；给现有 README 打分并写 3 条诊断。</p>
+          <span class="refs">repo_scan.py</span>
+        </article>
+        <article class="station" data-reveal>
+          <span class="no">02</span>
+          <h3>锁原文</h3>
+          <span class="out">readme-baseline.json</span>
+          <p>动工前给原文做内容指纹：文本块、代码、链接、图片、行内代码、数字全部登记；之后任何缺失 / 改写都会被比对拦下。</p>
+          <span class="refs">readme_inventory.py</span>
+        </article>
+        <article class="station" data-reveal>
+          <span class="no">03</span>
+          <h3>调结构</h3>
+          <span class="out">目录 · 折叠 · 徽章行</span>
+          <p>只做不改字的处方：加目录、拆长文进 <code>&lt;details&gt;</code>、把安装提前、徽章收成一行（一枚不删）、补 alt、修正锚点。</p>
+          <span class="refs">refit-playbook.md</span>
+        </article>
+        <article class="station" data-reveal>
+          <span class="no">04</span>
+          <h3>加装帧</h3>
+          <span class="out">assets/editorial/*</span>
+          <p>从 80 种方向里选 1 主 + 1 对比；最多 1 张 hero + 2–3 张 spot；所有生成素材透明底、浅 / 深成对、文字转轮廓、0 外链。插画不挡安装，不伪造界面。</p>
+          <span class="refs">illustration-atlas.md</span>
+        </article>
+        <article class="station" data-reveal>
+          <span class="no">05</span>
+          <h3>验收</h3>
+          <span class="out">change-report.md</span>
+          <p>内容锁 MISSING = 0；评分不低于基线；SVG 0 error；真实 GitHub 浅 / 深 + 390px + 锚点全过；出 change-report.md。</p>
+          <span class="refs">check_readme.py</span>
+        </article>
+      </div>
+
+      <div class="hard-rules">
+        <h3>三条硬规则，优先级从高到低</h3>
+        <div class="hard-grid">
+          <div class="hard" data-reveal><span class="rank">01 · 门禁</span><b>原文保留是门禁</b><span>REFIT 里改写一个句子、删一个链接、动一个命令或数字，都会被 <code>readme_inventory.py</code> 判 FAIL；想改先走 P2 批准并逐条记录。原文没有 H1、没有 alt 这类「缺什么」可以 P1 增量补，但已有文字不动。</span></div>
+          <div class="hard" data-reveal><span class="rank">02 · 首屏</span><b>首屏先服务读者</b><span>H1 + 一句话 + 安装 / Quickstart 入口在首屏可见；插画只能放在这之后。装帧让 <code>QUICKSTART_POS</code> 变差，就删图。</span></div>
+          <div class="hard" data-reveal><span class="rank">03 · 证据</span><b>证据是原图，不是插画</b><span>真实截图、终端输出、图表原样保留并补 alt；编辑插画必须标明 non-evidence，不画假 UI / 假日志 / 假数字。</span></div>
+        </div>
+      </div>
+
+      <div class="outcome">
+        <figure style="margin:0" data-reveal>
+          <div class="art-plate sage"><picture class="art" data-art><source media="(prefers-color-scheme: dark)" srcset="art/closing-dark.svg"><img src="art/closing.svg" alt="The Refit Fox waves beside a finished, beautifully bound README browser card with a ribbon bookmark and approval seal. A stitched coral thread loops between them." width="1000" height="256" decoding="async" loading="lazy"></picture></div>
+          <figcaption class="art-note">小狐狸装帧师向完成装帧的 README 浏览器卡片挥手，卡片上有书签带与通过印章。</figcaption>
+        </figure>
+        <div class="card fox" data-reveal>
+          <h3>走完五站之后</h3>
+          <ul class="checklist">
+            <li><span>内容锁 <code>MISSING = 0</code>：文本、代码、链接、图片、行内代码、数字一个不少</span></li>
+            <li><span>评分不低于基线：<code>check_readme.py</code> 的 100 分模型</span></li>
+            <li><span><code>svg_check.py</code> 0 error：含 XML、0 活字、无外链、<code>id</code> 唯一、透明底门禁</span></li>
+            <li><span>真实 GitHub 浅 / 深 + 390 px + 锚点全过，出一份 <code>change-report.md</code></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="atlas" aria-labelledby="h-atlas">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">03 · 图鉴 The Atlas</span>
+        <h2 id="h-atlas">80 种视觉方向，是一张菜单，不是固定皮肤</h2>
+        <p><code>references/illustration-atlas.md</code> 按 10 族 × 8 种收录了 80 种适合 README 的装帧方向。从仓库已有 logo、截图、终端主题取色，按仓库类型挑 3 个主候选，再选 1 个主方向 + 1 个对比方向。</p>
+      </div>
+      <figure style="margin:0" data-reveal>
+        <div class="art-plate fox"><picture class="art" data-art><source media="(prefers-color-scheme: dark)" srcset="art/atlas-dark.svg"><img src="art/atlas.svg" alt="Six sample cards on a narrow shelf show different README art directions — editorial serif, terminal, blueprint, risograph, pixel and botanical — while the Refit Fox points at them with a pencil, showing the atlas offers many directions rather than one fixed look." width="1200" height="392" decoding="async" loading="lazy"></picture></div>
+        <figcaption class="art-note">六张挂签式风格卡：衬线 Aa、终端提示符、蓝图线稿、孔版叠色、像素爱心、植物图鉴，小狐狸装帧师拿着色卡指向它们。</figcaption>
+      </figure>
+
+      <div class="atlas-box" data-reveal>
+        <div class="atlas-fams" id="atlasFams" role="group" aria-label="视觉方向家族"></div>
+        <div class="atlas-meta" id="atlasMeta" aria-live="polite"></div>
+        <div class="atlas-grid" id="atlasGrid"></div>
+        <p class="atlas-foot">10 族：A 编辑与字体 · B 印刷与颜料 · C 线条与角色 · D 数字产品 · E 复古与互联网 · F 工艺与文化 · G 数据与系统 · H 实验与动感 · I README 原生做法 · J 品牌与发布。每族 8 种，共 80 种。</p>
+      </div>
+
+      <div class="palettes" data-reveal>
+        <div class="palette">
+          <h3>Cream &amp; Ink</h3>
+          <span>编辑 / 手作 / 工具 · A / B / F 族</span>
+          <div class="sw">
+            <i style="--c:#FFF8EC">#FFF8EC</i><i style="--c:#1B2A33">#1B2A33</i><i style="--c:#E8754F">#E8754F</i><i style="--c:#3F7D6A">#3F7D6A</i><i style="--c:#E6B45C">#E6B45C</i>
+          </div>
+        </div>
+        <div class="palette">
+          <h3>Paper &amp; Signal</h3>
+          <span>开发者 / 数据 / 产品 · D / G 族</span>
+          <div class="sw">
+            <i style="--c:#FFFFFF">#FFFFFF</i><i style="--c:#111827">#111827</i><i style="--c:#2563EB">#2563EB</i><i style="--c:#F59E0B">#F59E0B</i><i style="--c:#10B981">#10B981</i>
+          </div>
+        </div>
+        <div class="palette">
+          <h3>Night Lab</h3>
+          <span>深色 hero · AI / 创意 / 模型发布</span>
+          <div class="sw">
+            <i style="--c:#0E1A22">#0E1A22</i><i style="--c:#F3E7D3">#F3E7D3</i><i style="--c:#F2B45A">#F2B45A</i><i style="--c:#6FC3A7">#6FC3A7</i><i style="--c:#E98973">#E98973</i>
+          </div>
+        </div>
+      </div>
+
+      <div class="select-steps" data-reveal>
+        <div class="step-mini"><b>STEP 01</b>看仓库证据：已有 logo、产品截图、终端主题、品牌色是什么？从它们里面取色，不空降一套打架的配色。</div>
+        <div class="step-mini"><b>STEP 02</b>看读者任务：开发者扫命令偏 I01 / E01 / G 族；产品看截图偏 D / J / F 族；数据集 / 模型偏 G14 / G07 / I09；创意 / 游戏偏 C / E / H 族。</div>
+        <div class="step-mini"><b>STEP 03</b>看仓库个性：严谨基础设施走 Swiss / 终端 / 极简；温暖工具走编辑衬线 / 手绘 / Riso；酷炫实验走 Dark-Tech / Aurora；文化人文走 Wabi-Sabi / 水墨 / Art Deco。</div>
+        <div class="step-mini"><b>STEP 04</b>只能选 1 主 + 1 对比：主方向决定 hero 与字体气质，对比方向只出现在 1–2 个细节（编号、标签、分隔线、页尾）。</div>
+        <div class="step-mini"><b>STEP 05</b>先证明不添乱：去掉所有插图，README 是否仍完整、好读、安装更快？若不是，先修 README 再加图。</div>
+      </div>
+
+      <p class="note-line">Refit Fox 只是本仓库自己的案例：它属于图鉴里的 C03 / I08 做法，也是 <code>templates/editorial/</code> 的起始素材，不是所有仓库的默认画风。工具库可以走极简终端、后端服务可以走蓝图、数据集可以走数据营养标签——甚至 0 张插画也可能是最优解。</p>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="h-start">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">04 · 安装与使用 Start Here</span>
+        <h2 id="h-start">先锁原文，再动手装帧</h2>
+        <p>依赖：Python 3.9+（脚本只用标准库）与 <code>git</code>；自检纯标准库。写插画时用同一套生成器，字体轮廓需要 fontTools。</p>
+      </div>
+
+      <div class="start-grid">
+        <div style="display:grid;gap:18px;align-content:start">
+          <div class="code-card" data-reveal>
+            <div class="bar-top"><span class="dot p"></span><span class="dot y"></span><span class="dot c"></span><span>~/.workbuddy/skills/readme-refit</span></div>
+<pre><code><span class="c"># WorkBuddy（或任何读取 ~/.workbuddy/skills/ 的 Agent）</span>
+<span class="p">$</span> git clone https://github.com/KTommy-star/readme-refit.git \
+    ~/.workbuddy/skills/readme-refit
+
+<span class="c"># 其他支持 SKILL.md 的 Agent：放进它的 skills 目录即可</span>
+
+<span class="c"># 自检（纯标准库，Python 3.9+）</span>
+<span class="p">$</span> bash ~/.workbuddy/skills/readme-refit/scripts/selftest.sh
+<span class="c"># → SELFTEST OK</span></code></pre>
+            <div class="code-actions">
+              <button class="copy" type="button" data-copy="git clone https://github.com/KTommy-star/readme-refit.git ~/.workbuddy/skills/readme-refit">复制安装命令</button>
+              <button class="copy" type="button" data-copy="bash ~/.workbuddy/skills/readme-refit/scripts/selftest.sh">复制自检命令</button>
+            </div>
+          </div>
+
+          <div class="code-card" data-reveal>
+            <div class="bar-top"><span class="dot p"></span><span class="dot y"></span><span class="dot c"></span><span>对已有 README 做「保留原文」的翻新</span></div>
+<pre><code><span class="c"># 0. 侦察 + 评分 + 存档内容基线（编辑前必做）</span>
+<span class="p">$</span> python3 scripts/repo_scan.py . --out docs/repo-brief.md
+<span class="p">$</span> python3 scripts/check_readme.py README.md --type cli
+<span class="p">$</span> python3 scripts/readme_inventory.py README.md \
+    --json docs/readme-baseline.json
+
+<span class="c"># 1. 按 refit-playbook 的处方装帧（先做 P0/P1；P2 先列清单等确认）</span>
+
+<span class="c"># 2. 三道验收</span>
+<span class="p">$</span> python3 scripts/readme_inventory.py README.new.md \
+    --compare docs/readme-baseline.json --report docs/content-lock-report.md
+<span class="p">$</span> python3 scripts/check_readme.py README.new.md --type cli
+<span class="p">$</span> python3 scripts/svg_check.py assets/editorial</code></pre>
+            <div class="code-actions">
+              <button class="copy" type="button" data-copy="python3 scripts/repo_scan.py . --out docs/repo-brief.md
+python3 scripts/check_readme.py README.md --type cli
+python3 scripts/readme_inventory.py README.md --json docs/readme-baseline.json">复制基线命令</button>
+              <button class="copy" type="button" data-copy="python3 scripts/readme_inventory.py README.new.md --compare docs/readme-baseline.json --report docs/content-lock-report.md
+python3 scripts/check_readme.py README.new.md --type cli
+python3 scripts/svg_check.py assets/editorial">复制验收命令</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-side" data-reveal>
+          <div class="chips" aria-label="环境与依赖">
+            <span class="chip">Python 3.9+ 标准库</span>
+            <span class="chip">git</span>
+            <span class="chip">内容锁门禁</span>
+            <span class="chip">透明底门禁</span>
+            <span class="chip">80 种视觉方向</span>
+          </div>
+          <div class="note-box">
+            <b>开工前必做</b>：<code>repo_scan.py</code> 侦察 → <code>check_readme.py</code> 打分 → <code>readme_inventory.py --json</code> 存基线；改完必跑 <code>--compare</code>、<code>check_readme</code>、<code>svg_check</code> 三道验收，再出 <code>change-report.md</code>。
+          </div>
+          <div class="chips">
+            <a class="chip" href="https://github.com/KTommy-star/readme-refit/blob/main/SKILL.md">SKILL.md</a>
+            <a class="chip" href="https://github.com/KTommy-star/readme-refit#readme">README</a>
+            <a class="chip" href="https://github.com/KTommy-star/readme-refit/issues">反馈 Issue</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompts" data-reveal>
+        <h3>直接用自然语言触发</h3>
+        <p>把下面任意一句发给装了这份 skill 的 Agent，它会先侦察、锁基线，再按处方装帧与验收。</p>
+        <div class="prompt-grid">
+          <div class="prompt"><code>用 readme-refit 美化这个仓库的 README：原文、链接、代码和数字一个都不要改，只重排、加目录和插图。</code><button class="copy" type="button" data-copy="用 readme-refit 美化这个仓库的 README：原文、链接、代码和数字一个都不要改，只重排、加目录和插图。">复制</button></div>
+          <div class="prompt"><code>这个 README 太长了，把它整理成先安装、再用法、长参考折叠；文字别动，徽章收成一行但一个都别删。</code><button class="copy" type="button" data-copy="这个 README 太长了，把它整理成先安装、再用法、长参考折叠；文字别动，徽章收成一行但一个都别删。">复制</button></div>
+          <div class="prompt"><code>给这个没有 README 的仓库写一份：先扫仓库，命令和事实要能对上，不确定的列问题给我，别编。</code><button class="copy" type="button" data-copy="给这个没有 README 的仓库写一份：先扫仓库，命令和事实要能对上，不确定的列问题给我，别编。">复制</button></div>
+          <div class="prompt"><code>看看这个 README 有什么问题，打个分，先别改文件。</code><button class="copy" type="button" data-copy="看看这个 README 有什么问题，打个分，先别改文件。">复制</button></div>
+          <div class="prompt"><code>按 illustration-atlas 给这个 CLI 选一个终端卡 hero 和两张章节插图，浅深两版都要，别挡住安装。</code><button class="copy" type="button" data-copy="按 illustration-atlas 给这个 CLI 选一个终端卡 hero 和两张章节插图，浅深两版都要，别挡住安装。">复制</button></div>
+          <div class="prompt"><code>检查我改完的 README：用内容锁和评分脚本对比基线，深色和手机都看一眼，出 change report。</code><button class="copy" type="button" data-copy="检查我改完的 README：用内容锁和评分脚本对比基线，深色和手机都看一眼，出 change report。">复制</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="toolkit" aria-labelledby="h-toolkit">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">05 · 工具箱 The Toolkit</span>
+        <h2 id="h-toolkit">9 份手册 · 5 个脚本 · 15 份模板</h2>
+        <p>手册讲清规则与配方，脚本把「原文有没有被改」变成可验证门禁，模板给可以直接改造的起点——插画永远是可选的加分项。</p>
+      </div>
+
+      <div class="tabs" id="toolkitTabs" data-reveal>
+        <div class="tab-btns" role="group" aria-label="工具箱分类">
+          <button class="tab-btn" type="button" data-tab="refs" aria-pressed="true">references/<small>9 份手册</small></button>
+          <button class="tab-btn" type="button" data-tab="scripts" aria-pressed="false">scripts/<small>5 个文件</small></button>
+          <button class="tab-btn" type="button" data-tab="templates" aria-pressed="false">templates/<small>15 份模板</small></button>
+        </div>
+
+        <div class="tab-panel" id="panel-refs" data-panel="refs">
+          <h3>references/ <small>9 份手册 · 规则与配方</small></h3>
+          <p class="lead">从七步 REFIT 处方到 80 种 README 视觉方向，再到真实渲染验收。</p>
+          <ul class="items">
+            <li class="item"><span class="name">refit-playbook.md</span><span class="desc">REFIT 七步、不改原文的结构处方表、8 种常见 README 翻新路径、反模式</span></li>
+            <li class="item"><span class="name">content-lock.md</span><span class="desc">P0 / P1 / P2 改动分级、七类受保护内容、基线 / 比对 / 报告读法、P1 增量守则、P2 审批</span></li>
+            <li class="item"><span class="name">readme-authoring.md</span><span class="desc">DRAFT：仓库侦察、事实账本 A / B / C、一句话定位、通用骨架、命令 / 截图 / 徽章 / 许可规则</span></li>
+            <li class="item"><span class="name">copy-voice.md</span><span class="desc">语气与文案：句式模板、双语、无障碍文案、获批 P2 微编辑清单、禁用词</span></li>
+            <li class="item"><span class="name">readme-patterns.md</span><span class="desc">13 种仓库类型的首屏 / 必备章节 / 视觉方向；通用章节配方；长度节奏</span></li>
+            <li class="item"><span class="name">github-markdown-cookbook.md</span><span class="desc">GitHub 沙箱能力、<code>&lt;picture&gt;</code> 双主题、锚点 <code>user-content-</code> 坑、表格 / 代码 / Details、渲染校验</span></li>
+            <li class="item"><span class="name">illustration-atlas.md</span><span class="desc">80 种 README 视觉方向：10 族 × 8、选型矩阵、5 个示例、3 套配色、边界与来源</span></li>
+            <li class="item"><span class="name">svg-craft.md</span><span class="desc">手写 README SVG：资产 / 画布 / 预算、深浅 token、字体转轮廓、生成器结构、构图法与反模式</span></li>
+            <li class="item"><span class="name">visual-qa.md</span><span class="desc">两把尺子、100 分评分模型、真实渲染验收、10 秒人工自检、失败信号</span></li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="panel-scripts" data-panel="scripts" hidden>
+          <h3>scripts/ <small>5 个文件 · 4 个 Python 标准库脚本 + 1 个 shell 自检</small></h3>
+          <p class="lead">把「原文有没有被改」「SVG 合不合格」变成可复现的门禁。</p>
+          <ul class="items">
+            <li class="item"><span class="name">repo_scan.py</span><span class="desc">只读扫描仓库，输出 <code>repo-brief.md</code> / JSON：语言、manifest、命令、文档、测试 / CI、图片、README 结构</span></li>
+            <li class="item"><span class="name">readme_inventory.py</span><span class="desc">README 内容指纹（文本块 / 代码 / 链接 / 图片 / 行内代码 / 数字）；<code>--compare</code> 内容锁；<code>--fail-on-additions</code> 严格模式；<code>--report</code> 变更报告</span></li>
+            <li class="item"><span class="name">check_readme.py</span><span class="desc">100 分静态评分（首屏 20 / Quickstart 20 / 结构 15 / 视觉 15 / 无障碍 15 / 可信维护 15）+ PASS / WARN / FAIL；<code>--type</code>、<code>--min-score</code>、<code>--json</code></span></li>
+            <li class="item"><span class="name">svg_check.py</span><span class="desc">SVG 校验：XML、0 活字 / 字体属性、无外链 / 脚本、id 唯一、viewBox / title、预算、浅深配对、透明底门禁（全画布不透明背景矩形 = error，含 hero）</span></li>
+            <li class="item"><span class="name">selftest.sh</span><span class="desc">临时 fixture 跑通侦察 + 内容锁正反例 + 评分 + SVG 检查 → <code>SELFTEST OK</code></span></li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="panel-templates" data-panel="templates" hidden>
+          <h3>templates/ <small>15 份起手模板</small></h3>
+          <p class="lead">5 份 README 骨架、3 份工作文档、6 个编辑层文件（4 张卡，含浅 / 深成对）与 1 条 CI。</p>
+          <ul class="items">
+            <li class="item"><span class="name">README.library.md</span><span class="desc">README 骨架 · 库 / SDK</span></li>
+            <li class="item"><span class="name">README.cli.md</span><span class="desc">README 骨架 · 命令行工具</span></li>
+            <li class="item"><span class="name">README.app.md</span><span class="desc">README 骨架 · 应用 / 自托管</span></li>
+            <li class="item"><span class="name">README.dataset-model.md</span><span class="desc">README 骨架 · 数据集 / 模型</span></li>
+            <li class="item"><span class="name">README.research-tool.md</span><span class="desc">README 骨架 · 研究工具</span></li>
+            <li class="item"><span class="name">refit-brief.template.md</span><span class="desc">工作文档 · 翻新 brief</span></li>
+            <li class="item"><span class="name">illustration-brief.template.md</span><span class="desc">工作文档 · 插画 brief：1 主 + 1 对比方向</span></li>
+            <li class="item"><span class="name">change-report.template.md</span><span class="desc">工作文档 · P0 / P1 / P2 变更报告</span></li>
+            <li class="item"><span class="name">editorial/editorial-tokens.template.json</span><span class="desc">编辑层 · 深浅 token 起点</span></li>
+            <li class="item"><span class="name">editorial/adaptive-picture.template.html</span><span class="desc">编辑层 · <code>&lt;picture&gt;</code> 双主题片段</span></li>
+            <li class="item"><span class="name">editorial/svg-hero.template.svg（+ -dark）</span><span class="desc">编辑层 · hero 脚手架，浅 / 深 2 个</span></li>
+            <li class="item"><span class="name">editorial/svg-spot.template.svg（+ -dark）</span><span class="desc">编辑层 · 章节 spot 脚手架，浅 / 深 2 个</span></li>
+            <li class="item"><span class="name">workflows/readme-checks.yml</span><span class="desc">CI · PR 自动跑内容锁 / 评分 / SVG 检查</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="editions" aria-labelledby="h-editions">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">06 · 版本记录 Editions</span>
+        <h2 id="h-editions">从装帧工坊到独立 Skill</h2>
+        <p>每个版本都来自一次真实项目的返工与复盘；当前版本 1.0.1。</p>
+      </div>
+      <div class="editions">
+        <div class="edition" data-reveal><span class="ver">1.0.1</span><p>生成素材透明底规范：所有自绘 SVG（含 hero）必须透明画布、禁止全画布不透明背景矩形，卡片 / 底板内缩留透明边；<code>svg_check.py</code> 将全画布背景升级为 error 并加 selftest 反例；svg-craft / visual-qa / 图鉴与 README 同步</p></div>
+        <div class="edition" data-reveal><span class="ver">1.0</span><p>首个独立版本：REFIT / DRAFT / AUDIT 三模式；内容锁脚本（原文基线 + 前后比对 + 严格模式）；80 种 README 视觉方向图鉴；9 份手册；5 个标准库脚本；15 份模板（5 骨架 / 3 brief-report / 6 editorial / 1 CI）；Refit Fox 自适应插画 5 组 10 个 SVG + 2 组 starter。方法血统来自 <code>survey-repo-builder</code> 的编辑系统与证据保护实践，并针对「已有仓库 README」重新设计。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contribute" aria-labelledby="h-contribute">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="kicker">07 · 许可与反馈</span>
+        <h2 id="h-contribute">参与、引用与许可</h2>
+        <p>欢迎提 Issue 与新的视觉方向建议；转载、改编或二次分发请保留署名与仓库链接。</p>
+      </div>
+      <div class="trio">
+        <div class="card sage" data-reveal>
+          <h3>License · 许可</h3>
+          <p><b>代码与脚本</b>：MIT（见 LICENSE）</p>
+          <p><b>文档文本与原创插画</b>：CC BY 4.0（引用或改编请注明出处）；<b>Tomphie 品牌标志与签名除外，保留所有权利</b></p>
+          <p><b>字体</b>：Fraunces / Inter / JetBrains Mono，SIL OFL 1.1；仅用于生成轮廓，字体文件不入库</p>
+          <div class="chips">
+            <a class="chip" href="https://github.com/KTommy-star/readme-refit/blob/main/LICENSE">LICENSE</a>
+          </div>
+        </div>
+        <div class="card fox" data-reveal>
+          <h3>Citation · 引用</h3>
+          <blockquote class="cite">KTommy-star. (2026). <em>readme-refit: a README refit skill for existing GitHub repositories</em> (Version 1.0.1) [Computer software]. https://github.com/KTommy-star/readme-refit</blockquote>
+          <div class="chips">
+            <button class="copy" type="button" data-copy="KTommy-star. (2026). readme-refit: a README refit skill for existing GitHub repositories (Version 1.0.1) [Computer software]. https://github.com/KTommy-star/readme-refit">复制引用条目</button>
+          </div>
+        </div>
+        <div class="card peri" data-reveal>
+          <h3>Feedback · 反馈</h3>
+          <p>发现内容锁误判、评分漏项、脚本 bug、文档写错，或想补一种新的 README 视觉方向、提出改进建议，直接到 Issues 开一条即可——写清现象、复现步骤（或截图）与期望，不用讲究格式。</p>
+          <div class="chips">
+            <a class="chip" href="https://github.com/KTommy-star/readme-refit/issues">去 Issues 提一条 ↗</a>
+          </div>
+        </div>
+      </div>
+      <p class="note-line">与 <code>survey-repo-builder</code> 的分工：前者面向从论文稿件建仓库 + 项目主页 + 数据层 + 匿名合规 + 宣发；<code>readme-refit</code> 只面向已有 GitHub 仓库的 README。两者可以接力：先用 survey-repo-builder 建站，再用 readme-refit 单独精修仓库 README。原则不妥协：没有插画的 README 也可以是满分的 README。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo"><picture class="art" data-art><source media="(prefers-color-scheme: dark)" srcset="art/tomphie-dark.png"><img src="art/tomphie.png" alt="Tomphie" width="780" height="336" decoding="async" loading="lazy"></picture></div>
+    <p class="sign">Designed &amp; maintained by <b>Tomphie</b> · <a href="https://github.com/KTommy-star">KTommy-star</a></p>
+    <div class="links">
+      <a href="https://github.com/KTommy-star/readme-refit">GitHub 仓库</a>
+      <a href="https://github.com/KTommy-star/readme-refit#readme">README</a>
+      <a href="https://github.com/KTommy-star/readme-refit/blob/main/SKILL.md">SKILL.md</a>
+      <a href="https://github.com/KTommy-star/readme-refit/issues">Issues</a>
+      <a href="https://github.com/KTommy-star/readme-refit/blob/main/LICENSE">License</a>
+    </div>
+    <p class="fine">代码 MIT · 文档文本与原创插画 CC BY 4.0（署名 readme-refit · KTommy-star）。插画为原创 SVG，文字已转轮廓；Tomphie 品牌标志与签名为作者个人品牌资产、保留所有权利，不在 CC BY 4.0 范围内；字体 Fraunces / Inter / JetBrains Mono（SIL OFL 1.1）。Refit Fox 是 80 种 README 视觉方向中的案例之一，插画为编辑层示意。</p>
+  </div>
+</footer>
+
+<script type="application/json" id="atlasData">[{"letter": "A", "en": "Editorial & Typographic", "zh": "编辑与字体导向", "items": [{"id": "A01", "en": "Editorial Serif Cover", "zh": "编辑衬线封面", "gist": "奶油/象牙纸底、深墨色圆角卡片、Fraunces/Playfair 大标题 + 斜体副标、细分隔线、1 个暖色点缀；hero 可…", "ref": "文学杂志封面、Stripe Press、精装书护封", "best": "想显得有品味、有观点；工具/个人项目/设计型库。", "boundary": "别让衬线大标题挤掉一句话与安装入口；奶油底别配荧光色。"}, {"id": "A02", "en": "Swiss Grid", "zh": "瑞士网格", "gist": "Inter/Helvetica 粗细对比、12 栏对齐、左齐右不齐、黑白 + 单一红/橙强调、无插画或有极小几何标记；大量留白。", "ref": "瑞士国际主义海报、Linear 早期文档", "best": "基础设施、开发者工具、严肃库。", "boundary": "不是「加红方块」；需要真正的对齐与字号层级。"}, {"id": "A03", "en": "Broadsheet / Newspaper", "zh": "报纸版式", "gist": "双线 masthead、日期/版本行、衬线标题、多栏摘要/目录、细栏线、黑白或暖灰；徽章像报头信息条。", "ref": "报纸/FT/NYT 数据版", "best": "长文型 README、数据集/研究工具、Changelog 丰富。", "boundary": "窄屏易挤；多栏只在内容真正并列时用。"}, {"id": "A04", "en": "Magazine Feature", "zh": "杂志专题", "gist": "超大 display 标题、drop cap、pull quote、破格截图、大留白与整页图交替；文字层级强。", "ref": "Kinfolk / 独立杂志 / 产品发布专题", "best": "自托管 App、创意工具、有强截图的项目。", "boundary": "对纯文本库太重；别让大标题盖过安装。"}, {"id": "A05", "en": "Book Jacket / Penguin Bands", "zh": "三段色带书封", "gist": "上下两条系列色带 + 中间白/米面板、人文字体两行标题、细小 colophon 徽记、平涂纸质；可做 hero 或章节封面。", "ref": "Penguin/Pelican 三段式书封、Vintage 出版社", "best": "系列模板、文档/Skill 站、轻量库；有「出版物」气质。", "boundary": "不照搬企鹅标志/专属橙绿；色带总高 ≤25%。"}, {"id": "A06", "en": "Little Magazine / Private Press", "zh": "私印小册", "gist": "单衬线、暖纸、发丝线、编号章节、稀疏装饰、colophon；句子克制、留白多。", "ref": "私印诗集、小型文学杂志", "best": "个人项目、Wabi 系工具、文档型仓库。", "boundary": "需要极好的字体与间距；信息少时别显得空。"}, {"id": "A07", "en": "Type Specimen", "zh": "字体样张", "gist": "巨大字母/单词作 hero、字重×字号阶梯、等宽元数据、网格纸或标尺基线；无插画，排版即视觉。", "ref": "字体厂样张、测试字体手册", "best": "字体/排版/设计工具、解析器/格式化器。", "boundary": "必须有真正的排版细节；不能让标题变成不可读图形。"}, {"id": "A08", "en": "Technical Report / Manual", "zh": "技术手册", "gist": "编号小节、等宽标识、图表编号、修订记录、双色（蓝/黑或墨绿/黑）、极少圆角；权威、清楚。", "ref": "NASA 图形标准手册、RFC、IBM 设计语言", "best": "CLI、协议/格式、SDK、严肃基础设施。", "boundary": "不是冷冰冰的纯文本；仍要在首屏给一句人话与最短示例。"}]}, {"letter": "B", "en": "Print & Pigment", "zh": "印刷与颜料", "items": [{"id": "B01", "en": "Risograph", "zh": "孔版印刷", "gist": "2–4 个专色（珊瑚/蓝/黄/绿）、错版 1–3px、叠印、半调点、米色未涂纸；粗轮廓图标；hero 用错位色块 + 黑字。", "ref": "独立杂志、Riso 海报、GitSkins Risograph", "best": "创意工具、生成艺术、独立产品；强记忆点。", "boundary": "密集小字会糊；别把真实截图也做过网处理。"}, {"id": "B02", "en": "Screenprint Poster", "zh": "丝网海报", "gist": "3–5 个平涂亮色、大色块剪影、硬边、轻微套印偏移、无渐变；一句话口号在 hero 里做图形。", "ref": "1960s–70s 丝网海报、乐队演出", "best": "发布/活动型 README、创意工具、社媒预告。", "boundary": "颜色多时容易「吵」；正文仍要回到中性色。"}, {"id": "B03", "en": "Linocut / Woodcut", "zh": "木刻/油毡版", "gist": "黑白粗刀痕 + 1 个专色、负形有力、粗轮廓角色/物件；纸纹做底。", "ref": "表现主义木刻、Sophy Hollington", "best": "强态度工具、游戏、独立工作室。", "boundary": "线条密处缩小会糊；不用于终端截图/表格。"}, {"id": "B04", "en": "Halftone / Newsprint Zine", "zh": "半调/复印小志", "gist": "粗网点黑白图、剪贴标题、打字机标签、略微歪斜的贴纸、荧光笔标记。", "ref": "90s 复印小志、独立出版", "best": "个人项目、音乐/文化工具、实验性仓库。", "boundary": "脏是态度不是全部；对比度与小字要测。"}, {"id": "B05", "en": "Cut-Paper Collage", "zh": "剪纸拼贴", "gist": "有机纸片形状、2–4 层叠色、轻偏移投影、少量手绘线；明亮但克制。", "ref": "Matisse 剪纸、当代编辑插画", "best": "教育工具、轻量 App、个人项目；友好。", "boundary": "形状要有意义（别随机撒纸片）；层数 ≤4。"}, {"id": "B06", "en": "Gouache", "zh": "水粉", "gist": "哑光平涂、可见笔触、暖土色 + 一个亮色、边缘略不齐；角色/场景有手作温度。", "ref": "20 世纪中期书封、绘本", "best": "教育、儿童/创意工具、生态/社区项目。", "boundary": "SVG 只用平涂 + 少量笔触线近似；别假造厚涂质感。"}, {"id": "B07", "en": "Ink & Brush / Sumi", "zh": "水墨", "gist": "宣纸暖白、墨色浓淡干湿、飞白、留白、朱红小印；极简 hero，或做章节分隔。", "ref": "文人画、日本水墨、GitSkins Seal Ink", "best": "有东方语境或想要安静力量的项目；文档/笔记工具。", "boundary": "无中国文化语境时只取「墨与留白」不堆符号；红只做小印/强调。"}, {"id": "B08", "en": "Blueprint / Technical Drawing", "zh": "蓝图/工程图", "gist": "蓝晒底 + 白线，或暖白底 + 墨线；网格、尺寸线、标注箭头、等距轴测、标题栏；像工程图而非科技装饰。", "ref": "蓝图、CAD、专利图、CRAFT 式文档", "best": "基础设施、机器人/硬件、系统工具、架构说明 hero。", "boundary": "文字标注要少；别把真实架构图画错，复杂图配文字。"}]}, {"letter": "C", "en": "Line & Character", "zh": "线条与角色", "items": [{"id": "C01", "en": "Ligne Claire", "zh": "清晰线条", "gist": "等粗墨线（2.6–3.4px 圆头）、无排线、明亮平涂、干净轮廓、复古道具；1 个主角色/物件。", "ref": "丁丁历险记、Moebius、Simon Bailly", "best": "通用编辑插画、工具/流程/架构的叙事化 hero。", "boundary": "形体要准确；细节太少显空、太多缩小糊。"}, {"id": "C02", "en": "Notebook Doodle", "zh": "手账涂鸦", "gist": "淡网格/点阵纸、2px 手绘抖动线、圆圈/箭头/星号、便签与胶带、手写标签（短词）；轻松解释。", "ref": "工程师笔记本、涂鸦教程", "best": "个人项目、学习工具、快速上手型 CLI/库。", "boundary": "不要用「随便画」掩盖结构；正文仍用标准字体。"}, {"id": "C03", "en": "Mascot Character", "zh": "吉祥物", "gist": "一个固定动物/物件角色（3–4 个动作：迎宾/指路/庆祝/思考）；粗轮廓 + 3–5 平涂色；透明底；可在 hero + 章节出…", "ref": "开源吉祥物、Rust Ferris 文化、GitHub 宠物", "best": "开发者工具、CLI、社区型库；降低距离感。", "boundary": "1 个角色就够；动作服务功能；不抢正文；注意不要像受版权保护角色。"}, {"id": "C04", "en": "Comic Strip", "zh": "三格/四格漫画", "gist": "2–4 格分镜：问题 → 旧做法麻烦 → 你的工具 → 好结果；旁白/对话气泡各 ≤12 词；粗线 + 平涂。", "ref": "报纸连环画、技术科普条漫", "best": "「痛点→解决」型新工具、重构/迁移工具、个人项目。", "boundary": "一格只讲一件事；别用漫画替代安装步骤；不虚构 benchmark。"}, {"id": "C05", "en": "Pixel Art", "zh": "像素风", "gist": "8/16-bit 有限调色板（8–16 色）、整数倍缩放、像素字仅用于短编号/装饰、像素小图标 + 系统无衬线正文。", "ref": "PICO-8、Game Boy、GitHub 像素主题", "best": "游戏、创意编程、终端小工具、模型发布彩蛋。", "boundary": "必须整数倍缩放；正文绝不用像素字；不要像素化真实截图。"}, {"id": "C06", "en": "Cel-shaded / Anime", "zh": "赛璐璐/动画风", "gist": "干净可变线宽、平涂固有色 + 两级硬阴影、亮轮廓光、夸张手势/眼神、网点/速度线；1 个角色或场景。", "ref": "动画海报、当代杂志动画插画", "best": "游戏、动画工具、面向年轻用户的创意项目；吉祥物 hero。", "boundary": "角色原创、年龄适宜；网点小尺寸会糊；不用于严肃 B2B/安全工具主体。"}, {"id": "C07", "en": "Isometric System Map", "zh": "等距系统地图", "gist": "30° 轴测小世界：终端、数据库、队列、浏览器、云朵模块沿数据流摆成一条街/一座工坊；统一光源、柔和投影。", "ref": "等距技术插画、Stripe/IBM 系统图", "best": "多组件工具链、CLI 全家桶、平台/框架、self-hosted 架构。", "boundary": "模块 ≤7 个；别把假模块画进去；390px 会小，配文字说明。"}, {"id": "C08", "en": "Flat Vector / Geometric", "zh": "扁平几何", "gist": "圆形/矩形/半圆/粗线组成抽象机器或角色，2–3 主色 + 1 点缀，零渐变，轻微错位增加动感。", "ref": "现代 SaaS 插画、Bauhaus 几何", "best": "通用工具、开发者平台、文档首页；干净不出错。", "boundary": "容易「模板味」；加一个独特母题（你的产品形状/对象）避免通用感。"}]}, {"letter": "D", "en": "Digital Product", "zh": "数字产品", "items": [{"id": "D01", "en": "Dark-Tech", "zh": "深色科技", "gist": "近黑 `#0B0F14` 圆角 hero 卡（不是整页黑）、发丝边、1 个低饱和强调色（青/绿/橙）、背后一团软径向光晕、细颗粒…", "ref": "Linear / Vercel / Raycast", "best": "开发者工具、AI/基础设施、CLI、深色优先产品。", "boundary": "避免「紫蓝渐变 + 玻璃卡」AI 模板味；正文必须回到浅底可读；只留在 hero。"}, {"id": "D02", "en": "Product Hero", "zh": "Linear 式产品卡", "gist": "浅底 + 居中大标题 + 一行副标 + 两枚按钮/链接 + 一张带边框的产品 UI 截图/卡片；徽章收成一行；极少装饰。", "ref": "Linear、Bun、Resend 首页", "best": "有真实产品 UI 的 SaaS/App/平台；README 想「像产品官网」。", "boundary": "没有真实截图就别假装；别堆三个 CTA。"}, {"id": "D03", "en": "Bento Grid", "zh": "便当格", "gist": "一张 2×2 或 3 格拼图式 hero：1 个主视觉 + 1 个数字 + 1 个小功能图 + 1 条命令；圆角统一、间距 12…", "ref": "Apple 产品页、Bento 风格 README", "best": "多功能 CLI/平台、模型发布、功能清晰的工具。", "boundary": "格子里要有真实信息；不要为了拼图造 4 张图；手机顺序先主后次。"}, {"id": "D04", "en": "Calm Workspace", "zh": "静谧工作台", "gist": "暖白纸面、浅灰分隔、单个小图标、墨色正文、无重阴影；hero 可以是 H1 + 一句话 + 终端块，没有插画。", "ref": "Notion / Craft / 文档型首页", "best": "文档/Skill、知识库、笔记工具、库文档；极简但不冷。", "boundary": "不是「什么都不设计」；留白与字号要精修。"}, {"id": "D05", "en": "Glass / Liquid Glass", "zh": "玻璃拟态", "gist": "半透明面板 blur + 30% 白亮边 + 背后有彩色截图/渐变；只让 1 块玻璃浮在 1 张图上（如 UI 卡叠在 hero…", "ref": "Apple 玻璃材质、Linear 登录页", "best": "设计工具、音乐/媒体、AI 创意工具；hero 展示 UI。", "boundary": "纯色底上无意义；长文/表格不用；对比度易崩。"}, {"id": "D06", "en": "Aurora / Mesh Gradient", "zh": "极光渐变", "gist": "深色或暖白底上的柔和多色光带（3 色）、低对比过渡、细颗粒；文字在光带之上保持高对比；无其他装饰。", "ref": "现代 AI 产品 hero、Stripe 渐变", "best": "生成式 AI、创意编码、数据工具；想有情绪入口。", "boundary": "最易撞脸；只用于 hero，正文回白/深底；不用渐变字长句。"}, {"id": "D07", "en": "Neo-Brutalist", "zh": "新粗野", "gist": "3px 黑边、硬偏移阴影（0 blur）、0 圆角、平涂亮色（黄/粉/蓝/绿选 2）、粗 grotesk；按钮/徽章/卡片统一边…", "ref": "Gumroad、Panda CSS、独立开发者工具", "best": "开发者工具、indie 产品、模板库；有个性、好记。", "boundary": "颜色对比要过 WCAG；正文不要全硬阴影；不要假装「反设计」而牺牲可读。"}, {"id": "D08", "en": "Clay / Soft 3D", "zh": "黏土软 3D", "gist": "圆润黏土感图标/吉祥物（2–4 个）、粉彩/奶油底、柔光软阴影、大圆角；hero 只放 1 个 3D 角色或物件。", "ref": "Blender 黏土渲染、友好型 SaaS", "best": "教育、轻量工具、非技术用户 App、游戏化工具。", "boundary": "严肃/安全/医疗慎用；渲染资产导出 WebP 并控制体积；不要 8 个 3D 图标堆首屏。"}]}, {"letter": "E", "en": "Retro & Internet", "zh": "复古与互联网", "items": [{"id": "E01", "en": "Terminal / CLI", "zh": "Terminal / CLI", "gist": "一个内容真实的终端卡（窗口条 + 提示符 + 4–8 行命令/输出 + 闪烁光标可选）；等宽字体；深色或暖白；ANSI 语义色极…", "ref": "现代 CLI README、Warp/Raycast 截图", "best": "CLI、开发者工具、脚本/构建工具；**最具证据感的 hero**。", "boundary": "输出必须真实可复现；不要伪造成功日志；README 动效保持静态（用静态光标块）。"}, {"id": "E02", "en": "CRT / Phosphor", "zh": "荧光屏", "gist": "深棕黑底 + 荧光绿/琥珀、等宽字符、扫描线/轻微余辉、ASCII 框线、像素小图标；hero 可做一张大终端屏。", "ref": "VT100、复古街机、GitSkins CRT TUI", "best": "终端工具、评测 harness、复古计算、游戏/创意代码。", "boundary": "只做 hero；正文回普通主题；荧光小字对比不足；不整篇使用。"}, {"id": "E03", "en": "Cassette Futurism", "zh": "磁带未来", "gist": "米白/灰绿塑料机身、粗拨杆旋钮、内嵌琥珀/绿 CRT、点阵全大写短标签、热敏纸、LED 指示灯；做一张「设备面板」hero。", "ref": "Alien Nostromo 控制台、Severance、DIWHY 硬件", "best": "硬件/仪器/音频/本地优先工具、遥测/实验工具。", "boundary": "短标签才用点阵；正文用系统字；低对比刻印字必须配可读文本；别只贴扫描线。"}, {"id": "E04", "en": "Y2K / Chrome", "zh": "千禧铬面", "gist": "银蓝/液态金属渐变字或球体、气泡、星芒、粗斜体、淡蓝 + 粉/银；早期网页/数码产品怀旧。", "ref": "1999–2003 科技包装、Gen-Z 复古潮", "best": "创意/社交/音乐工具、Z 世代产品、活动页。", "boundary": "易显廉价；标题可用、正文别用；不堆 chrome 字。"}, {"id": "E05", "en": "Frutiger Aero", "zh": "蓝天水润", "gist": "蓝天/草地/水珠/玻璃、亮面渐变、泡泡、半透明图标、白色高光；乐观生态科技。", "ref": "Windows Vista/7、Wii 时代", "best": "怀旧计算史、环保/天气/音乐工具、趣味项目。", "boundary": "很容易变 2007 PPT；只做一张 hero；保证对比与性能。"}, {"id": "E06", "en": "Vaporwave / Synthwave", "zh": "蒸汽波/合成波", "gist": "粉紫/青霓虹、网格地平线、落日、老电脑/大理石像、VHS 扫描线；高饱和。", "ref": "80s 霓虹、蒸汽波专辑封面", "best": "音乐/游戏/夜生活/创意代码；发布彩蛋。", "boundary": "与严肃工具气质冲突；只做活动 hero/社媒；图必须自制或授权。"}, {"id": "E07", "en": "Web 1.0 / Linux Rice", "zh": "早期网页/桌面美化", "gist": "平铺小纹理/渐隐网格、像素小图标、蓝下划线链接、88×31 按钮、等宽/系统字混搭、访客计数器（可真实或用「since 2024…", "ref": "个人主页、r/unixporn、Neocities", "best": "个人项目、系统工具、复古计算、彩蛋页。", "boundary": "不能真降低导航可用性；只做顶部/页尾风格带，正文保持可读。"}, {"id": "E08", "en": "Solarpunk", "zh": "太阳朋克", "gist": "苔藓绿 + 日光金 + 骨白 + 陶土，新艺术藤蔓曲线 + 太阳能板/温房/社区花园/开源硬件；暖日光、乐观。", "ref": "Solarpunk 插画、宫崎骏式生态未来", "best": "气候/能源/生态/社区工具、开源硬件、本地优先/可持续项目。", "boundary": "不是「加两片叶子」；元素要贴合项目（能源/社区/手作）；别绿洗。"}]}, {"letter": "F", "en": "Craft & Culture", "zh": "工艺与文化", "items": [{"id": "F01", "en": "Wabi-Sabi", "zh": "侘寂", "gist": "粗纸/素陶色（米、灰、苔绿、土褐）、不对称、大片留白、一条手绘质感线、克制的单一物件；慢。", "ref": "日本民艺/茶室、无印良品早期", "best": "个人项目、笔记/阅读工具、极简 CLI；想传达「安静、耐用」。", "boundary": "不是「米色 + 枯枝」糊弄；信息少时更需要排版功力。"}, {"id": "F02", "en": "Nordic Folk", "zh": "北欧民俗", "gist": "菱形/八角/编织几何、砖红/靛蓝/奶油/木色、重复边带（只放页眉/页脚）、圆润无衬线；平等温暖。", "ref": "北欧织物、Folk 插画", "best": "社区工具、手作/教育、天气/日历/家庭应用。", "boundary": "纹样只做边带/小图标；不要铺满正文；不照搬特定族群神圣纹样。"}, {"id": "F03", "en": "Showa Retro", "zh": "昭和复古", "gist": "暖纸、朱红/靛蓝/芥末黄、手绘小插图（咖啡杯、收音机、便当盒等与项目相关的物件）、圆润字体、略旧印刷。", "ref": "昭和杂志/包装、日本纯吃茶", "best": "日系工具、咖啡/生活/阅读/音乐项目；温暖怀旧。", "boundary": "无日本语境别硬套；只作装饰带/hero；字体注意许可。"}, {"id": "F04", "en": "Chinese Ink & Seal", "zh": "水墨朱印", "gist": "宣纸白/暖米、墨色层次、留白、朱红小印（可做 logo 旁的「章」）、细题签；大量空。", "ref": "文人画、印章、现代东方平面", "best": "中文文档/写作/笔记/文化类工具；克制、自信。", "boundary": "印章只能 1 枚作点睛；别把水墨当万能国风；英文字体选衬线/无衬线保持干净。"}, {"id": "F05", "en": "Art Deco", "zh": "装饰艺术", "gist": "对称阶梯/扇形/日芒、黑/墨绿 + 金 + 象牙白、细金线边框、几何无衬线/高对比衬线；奢华但克制。", "ref": "1920s–30s 海报、剧院/酒店标志", "best": "发布/庆典/高端工具、设计/音乐项目。", "boundary": "金只做细线与小面积；不要整屏金属；日常文档页别用。"}, {"id": "F06", "en": "Botanical Plate", "zh": "植物图鉴", "gist": "米白底、植物/器官/物件标本居中、细线引注、少量淡水彩、斜体衬线拉丁名式标签（可换成项目术语）、编号。", "ref": "Kew/自然史图鉴、博物学插画", "best": "生物/生态/健康/数据自然史、园艺/草药/食材工具。", "boundary": "标注要真（不要编物种）；颜色克制；别把图鉴当数据图。"}, {"id": "F07", "en": "Museum Label / Archive", "zh": "博物馆标签/档案", "gist": "暖灰米纸、编号、日期戳、打字机标签、细线框、印章、借书卡/票根感；信息像展签一样排。", "ref": "博物馆展签、档案馆目录卡", "best": "数据集/档案工具、老项目回顾、研究工具、长目录型 README。", "boundary": "装饰性编号别抢真版本号；做旧纹理别盖过文字。"}, {"id": "F08", "en": "Bauhaus / Constructivist", "zh": "包豪斯/构成主义", "gist": "红黄蓝 + 黑白、圆/方/三角、单点透视的对角线、粗体无衬线标题、几何图标；强烈但理性。", "ref": "包豪斯海报、罗德琴科", "best": "教育工具、几何/图形/创意编程、设计系统。", "boundary": "三原色只用于几何块，正文仍黑；不要给所有图标套红黄蓝；斜排只做 hero。"}]}, {"letter": "G", "en": "Data & Systems", "zh": "数据与系统", "items": [{"id": "G01", "en": "Architecture Diagram", "zh": "架构图", "gist": "5–7 个圆角模块 + 有向箭头 + 1–2 个数据存储/外部服务 + 一句图例；2 主色 + 中性色；线条 2–3px；**用…", "ref": "系统设计文档、Stripe/Cloudflare 架构页", "best": "框架/平台、self-hosted、多组件工具、开发者库。", "boundary": "模块 ≤7；箭头标动作；复杂系统只画一条主链路，细节链接 docs。"}, {"id": "G02", "en": "Node-Link Map", "zh": "节点图", "gist": "1 个中心 hub + 4–6 个簇，圆点大小/颜色有语义，连线细而浅，图例在侧；可做「功能生态图」。", "ref": "知识图谱、插件生态图", "best": "插件系统、生态型工具、Awesome 集合、技能/Skill 地图。", "boundary": "节点 >20 即乱；连线必须有关系含义；不要随机网状装饰。"}, {"id": "G03", "en": "Pipeline / DAG", "zh": "流水线", "gist": "左→右 3–5 阶段，每站一个图标 + 动词标签，输入/输出形状不同，编号 01–05 与下方列表对应；一条连续动线。", "ref": "数据/构建流水线图、ETL 图", "best": "数据/ML 工具、构建系统、自动化框架、CLI pipeline。", "boundary": "阶段顺序必须真实；不堆假步骤；编号与正文一一对应。"}, {"id": "G04", "en": "Tufte Data-Ink", "zh": "数据墨水", "gist": "直接用标注代替图例、去掉重网格/边框/3D/渐变；小倍数同尺度并置；行内 sparkline；数字带单位与对比。", "ref": "Edward Tufte 书页、FT 简洁图表", "best": "基准测试/评测型 README、性能/统计工具、数据集摘要。", "boundary": "小字要可读；sparkline 附近必须有数值；不能丢基线。"}, {"id": "G05", "en": "Matrix / Heatmap", "zh": "矩阵/热图", "gist": "行=模型/配置、列=数据集/指标；发散色带只给带符号差异，顺序色带给强度；best 加粗；图例/单位齐全。", "ref": "论文结果矩阵、Transformer Circuits 图表", "best": "benchmark 工具、模型对比、兼容性矩阵（有/无 + 文字）。", "boundary": "颜色不是唯一编码；单元格别塞长文；小屏用可滚动表格替代。"}, {"id": "G06", "en": "Patent / Spec Sheet", "zh": "专利图/规格页", "gist": "黑白线稿、编号引线、爆炸图/剖面、等宽小标签、页边编号；只画真实结构。", "ref": "专利图、NASA 部件图、硬件维修手册", "best": "硬件、嵌入式、机器人、键盘/设备、格式规格。", "boundary": "引线编号必须能对上正文；线太密缩小会糊；纯软件不需要硬套。"}, {"id": "G07", "en": "Dashboard / Telemetry", "zh": "仪表盘", "gist": "一张深/浅色 UI 卡：3 个小图（趋势/分布/状态）+ 2–3 个大数字 + 状态灯；全部来自真实指标或明确标注为示意。", "ref": "观测工具 UI、Vercel Analytics、Grafana", "best": "监控/日志/性能/benchmark 工具；让「结果」变成 hero。", "boundary": "数字必须真实或标 `illustrative`；别把假仪表盘当产品截图。"}, {"id": "G08", "en": "Data Story", "zh": "数据故事", "gist": "hero 一张注释充分的图：标题即结论、关键点直接标注、1 个强调色、底部数据来源；下方用 3 条短 bullet 解释。", "ref": "The Pudding / FT Visual Stories / NYT", "best": "有强数据的工具/研究代码、CLI benchmark、数据集洞察。", "boundary": "结论必须有数据支撑、写清口径；不能只放一张炫酷折线图无坐标。"}]}, {"letter": "H", "en": "Experimental & Motion", "zh": "实验与动感", "items": [{"id": "H01", "en": "Generative / Flow-field", "zh": "生成艺术", "gist": "流线/粒子/反应扩散在深/浅底上形成 hero 图案；固定 seed + 3–4 色；可渐隐到透明；同一算法另一张作为 favi…", "ref": "生成艺术海报、Awwwards 实验站", "best": "生成模型、算法艺术、创意编程、CLI 可视化工具。", "boundary": "必须可复现（写 seed/算法）；图案不应压字；漂亮≠有意义，配一句解释它代表什么。"}, {"id": "H02", "en": "Glitch / Chromatic", "zh": "故障/色散", "gist": "RGB 通道错位、扫描撕裂、像素排序、网点抖动；只作用在一个字/一条边缘/一个小图标，不整屏。", "ref": "故障艺术、数字实验", "best": "调试/测试/可观测性工具（「故障」语义相关）、安全/模糊测试、创意代码。", "boundary": "只做局部；读写无障碍/对比度；别让标题难读。"}, {"id": "H03", "en": "Collage Couture", "zh": "时装拼贴", "gist": "1 张真实产品图/插画剪贴 + 大标题 + 纸片/胶带 + 小色卡；像时尚杂志跨页。", "ref": "独立时装杂志、lookbook", "best": "设计工具、创意/时尚/摄影项目；发布型 README。", "boundary": "版权图片必须可用；层数 ≤4；别把真实截图剪碎。"}, {"id": "H04", "en": "Dada Photomontage", "zh": "达达照片剪贴", "gist": "黑白老旧照片/图纸碎片 + 报纸铅字 + 红色小标记 + 错位斜贴；批判/幽默。", "ref": "Hannah Höch、John Heartfield、独立杂志", "best": "反思型/实验型项目、开发者吐槽工具、文化批评工具。", "boundary": "肖像/新闻图版权与署名；不要让拼贴看起来像恶意政治宣传；1 张即可。"}, {"id": "H05", "en": "Webtoon / Vertical Comic", "zh": "竖屏条漫", "gist": "3–5 格竖条：起因→冲突→工具登场→结果；每格一句短旁白；色块区分说话人；手机优先。", "ref": "Naver Webtoon、科普条漫", "best": "面向普通用户的效率/学习/生活工具、招募/README 故事段。", "boundary": "不替代安装文档；体积控制（每格 WebP）；文字在图上要少且大。"}, {"id": "H06", "en": "Sticker Sheet / Pop Art", "zh": "贴纸/波普", "gist": "粗黑边、高饱和平涂、Ben-Day 圆点、白边贴纸、少量斜置重复；贴纸主题与工具功能对应（不是随机 emoji）。", "ref": "波普艺术、贴纸包、CustomSVG", "best": "年轻向 CLI/小工具、创意编码、周边/社媒；需要活力。", "boundary": "贴纸 ≤6 个；颜色不刺眼；不要用 emoji 代替图标；别贴满首屏。"}, {"id": "H07", "en": "Ticket / Ephemera", "zh": "票根/票据", "gist": "把 README 的 hero 做成一张真实信息票根：版本=票号、日期=发布日、使用场景=座位/路线、底部条形码式装饰（非假付款…", "ref": "登机牌、演出票、借书卡、GitSkins Transit", "best": "发布/活动型项目、CLI 工具、版本里程碑、模板/生成器。", "boundary": "版本、日期必须真实；条形码只作装饰并注明；别伪造登机/支付信息。"}, {"id": "H08", "en": "Surreal / Dream Logic", "zh": "超现实", "gist": "尺度错位（巨大键盘/微小开发者/漂浮文件夹）、不可能空间、柔和棚光、低饱和 + 1 个亮色；一个荒诞但可解释的隐喻。", "ref": "Magritte、编辑超现实插画", "best": "创意工具、个人项目、观点型 README；想被记住。", "boundary": "隐喻读不懂就失败；不要替代功能截图；1 张 hero 即可。"}]}, {"letter": "I", "en": "README-Native Patterns", "zh": "README 原生做法", "items": [{"id": "I01", "en": "Plaintext Minimal", "zh": "极简文档", "gist": "没有图片、没有徽章或只有 1–2 枚；H1 + 一句话 + 安装 + 一个例子 + License；排版靠空行、代码块与短标题。", "ref": "许多成熟 CLI/库的 README", "best": "小工具、脚本、稳定库、基础设施；**「少」本身就是风格**。", "boundary": "适合内容少而硬；内容多时缺导航；不要为了极简删掉关键信息。"}, {"id": "I02", "en": "One-Screen Product Card", "zh": "一屏产品卡", "gist": "顶部一张 hero（banner 或产品卡）+ 3 个短 bullet + 安装块；没有长前言；下面直接进入 Quickstar…", "ref": "现代开发者工具 README、Bun/Resend 简洁版", "best": "有清晰卖点与演示的工具/库；REFIT 时尤其适合把安装提前。", "boundary": "hero 不能挤掉安装块（首屏 ≤390px 仍能看到 H1、一句话、安装/主链接）。"}, {"id": "I03", "en": "Terminal Card Hero", "zh": "终端卡", "gist": "一张 SVG/截图终端卡：窗口三点、`$` 命令、真实输出 4–8 行、光标块；配一句 caption；不伪造输出。", "ref": "大多数 CLI 的 README 首图", "best": "CLI、构建/测试/部署工具、脚本；比抽象插画更有说服力。", "boundary": "输出必须真实或标 `example`；终端卡宽度别超过 100%；正文仍要可复制代码块。"}, {"id": "I04", "en": "Before / After Split", "zh": "前后对照", "gist": "左右两栏卡片：Before 是旧做法的 3 行真实痛点/命令输出（灰色、乱），After 是工具后的结果（干净、有强调色）；中间…", "ref": "重构工具、格式化器、迁移工具、性能优化", "best": "解决明确痛点的工具（formatter、linter、bundler、迁移/部署）。", "boundary": "Before 不能是编造的稻草人；两边示例都真实、可复现。"}, {"id": "I05", "en": "Feature Grid", "zh": "功能格", "gist": "4–6 个功能小卡：图标 + 动词标题 + 1 行说明 + 可选代码/数字；等高、统一边距；首屏只放 1 个 hero、别每格都…", "ref": "产品功能页、组件库", "best": "多功能工具/平台、模板、框架；适合 REFIT 时整理已有功能列表（原文保留）。", "boundary": "不要变成 emoji 九宫格；功能必须真实存在；卡片不如表格适合比较。"}, {"id": "I06", "en": "Docs-First Index", "zh": "文档索引", "gist": "顶部一句话 + 3 条角色路径（New user / Contributor / Maintainer）；下面用带说明的目录卡链…", "ref": "大型开源项目文档首页", "best": "文档多、贡献者多的库/平台/Skill；REFIT 长 README 时做导航层。", "boundary": "不能删掉/替换原 README 里的必要信息（内容锁）；别把安装藏进 docs。"}, {"id": "I07", "en": "Spec Bar / Badge Strip", "zh": "规格条", "gist": "一条克制的信息条（不是 20 枚彩色徽章）：`v1.2.3 · MIT · Node 20+ · Linux/macOS` 用等…", "ref": "命令行工具/库的规格卡、GitSkins 规格条", "best": "开发者库/CLI/协议工具；希望首屏信息「像产品铭牌」。", "boundary": "所有值真实；不放假的覆盖率/下载量；条目不超 5 个。"}, {"id": "I08", "en": "Mascot Hero", "zh": "吉祥物首屏", "gist": "1 个原创吉祥物 + 1 句 promise + 2 个链接（安装 / 文档）；角色只在首屏与 1 个章节出现；其余克制。", "ref": "有吉祥物的开源社区/CLI（如各种动物 mascot）", "best": "社区型工具、CLI、游戏/教育/创意项目；降低距离感。", "boundary": "一个角色；3–4 个动作足够；不要所有小节都放角色；确保不是受版权保护的相似角色。"}]}, {"letter": "J", "en": "Brand & Campaign", "zh": "品牌与发布", "items": [{"id": "J01", "en": "Product Launch", "zh": "产品发布", "gist": "浅/深 hero + 大标题 + 一行副标 + 两枚胶囊按钮（Install / Docs）+ 一张有边框的产品卡或截图 + 「…", "ref": "现代 SaaS 发布页、Apple 新闻稿", "best": "正式发版、v1.0、重要新功能；想显得成熟。", "boundary": "README 不是官网，安装/细节必须在首屏下方立刻跟上；别堆 3 个 CTA；不夸大。"}, {"id": "J02", "en": "Model Release / System Card", "zh": "模型发布页", "gist": "暖白/羊皮纸底 + 全宽近黑色带、衬线标题 + 无衬线界面字、版本/日期/能力卡、评测表、限制/安全说明。", "ref": "Anthropic/OpenAI/DeepMind 模型页", "best": "模型/权重/数据集发布、评测工具、研究代码；需要「产品+机构」双重气质。", "boundary": "数字、快照、评测条件必须真实；不照抄品牌色/版式；表比图重要。"}, {"id": "J03", "en": "Jazz LP / Blue Note", "zh": "爵士唱片封面", "gist": "双色调/黑白产品图或主视觉 + 1 个高饱和专色（橙/钴蓝/芥黄）、粗重混排字、极端裁切、非对称文字块、细窄曲目式目录。", "ref": "Reid Miles × Francis Wolff 的 Blue Note 封面", "best": "音频/音乐/创意工具、设计型 CLI、发布海报。", "boundary": "图片必须授权/自制；不要照搬 Blue Note 标志或名盘构图；正文回中性色。"}, {"id": "J04", "en": "New Wave / Swiss Punk", "zh": "新浪潮/瑞士朋克", "gist": "保留可见网格再打破：阶梯缩进、字距忽紧忽松、旋转大标题、黑条反白、粗网点叠印、1 个亮色；只用于 hero。", "ref": "Weingart TM 封面、April Greiman、Emigre", "best": "创意技术、实验工具、设计/排版工具；需要「有脾气」。", "boundary": "正文/表格/安装命令绝不这样排；一屏一个破格动作；字母间距别影响屏幕阅读器。"}, {"id": "J05", "en": "Exhibition Identity", "zh": "展览识别", "gist": "一个超大主题词/编号 + 日期/版本、系列色卡（每个功能/模块固定一色）、大留白海报式 hero + 极简导览。", "ref": "双年展/美术馆视觉识别、MoMA", "best": "会议工具、创意平台、多模块框架、活动/发布；系列感强。", "boundary": "色卡必须有语义且 ≤5 色；hero 之外回到可读模板；不要像海报一样全大写。"}, {"id": "J06", "en": "Film Title Card", "zh": "电影片头卡", "gist": "全幅主视觉（产品截图/原画，压暗或渐隐）+ 底部大标题 + 一行 credits 式信息（版本/作者/日期）+ 细线；只有一个焦…", "ref": "电影片头、游戏预告海报", "best": "游戏、创意工具、视觉型项目、演示视频/截图特别强的 App。", "boundary": "没有强主视觉就别用；文字对比要测；不压掉安装路径。"}, {"id": "J07", "en": "Annual Report", "zh": "年报/年度回顾", "gist": "「Year in numbers」大数字（真实）、时间线、3 条年度亮点、致谢；版式像研究机构年报，克制、编辑感。", "ref": "研究机构年报、Mozilla/开源项目年度报告", "best": "年度回顾、里程碑版本、社区项目、长期维护的库。", "boundary": "数字必须有来源与年份；README 首屏仍要先说「这是什么/怎么用」；不要只放回顾。"}, {"id": "J08", "en": "Zine / Photocopy Punk", "zh": "复印朋克", "gist": "黑白复印噪点、剪贴字、胶带、手写圈画、荧光粉/绿专色、错位贴纸；粗粝、手工、反精致。", "ref": "90s 独立杂志、乐队传单、Riot Grrrl zine", "best": "独立/实验工具、音乐/艺术项目、个人宣言型 README；态度鲜明。", "boundary": "正文与小字别被纹理吃掉；不用于安全/金融/医疗等信任敏感场景主体；别用未授权照片。"}]}]</script>
+
+<script>
+/* readme-refit project page — theme toggle, motion pause, copy buttons,
+   toolkit tabs, REFIT/DRAFT/AUDIT mode picker, 80-direction atlas explorer,
+   reveal on scroll, scroll progress, nav spy. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+
+  /* ---------- theme: auto -> light -> dark ---------- */
+  var THEME_KEY = 'rrf-theme';
+  var themeBtn = document.getElementById('themeBtn');
+  var THEME_LABEL = { auto: '主题：自动', light: '主题：浅色', dark: '主题：深色' };
+  var THEME_ORDER = ['auto', 'light', 'dark'];
+  var theme = 'auto';
+  try { theme = localStorage.getItem(THEME_KEY) || 'auto'; } catch (e) { theme = 'auto'; }
+  if (THEME_ORDER.indexOf(theme) < 0) theme = 'auto';
+
+  function applyTheme(next) {
+    theme = next;
+    if (theme === 'auto') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', theme);
+    document.querySelectorAll('picture[data-art] source').forEach(function (source) {
+      source.media = theme === 'auto' ? '(prefers-color-scheme: dark)' : (theme === 'dark' ? 'all' : 'not all');
+    });
+    if (themeBtn) {
+      themeBtn.textContent = THEME_LABEL[theme];
+      themeBtn.setAttribute('aria-label', THEME_LABEL[theme] + '，点击切换');
+    }
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* storage blocked */ }
+  }
+  applyTheme(theme);
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      applyTheme(THEME_ORDER[(THEME_ORDER.indexOf(theme) + 1) % THEME_ORDER.length]);
+    });
+  }
+
+  /* ---------- motion pause ---------- */
+  var motionBtn = document.getElementById('motionBtn');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setMotion(paused) {
+    root.classList.toggle('motion-paused', paused);
+    if (motionBtn) {
+      motionBtn.textContent = paused ? '动效：关' : '动效：开';
+      motionBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    }
+  }
+  setMotion(!!reduce);
+  if (motionBtn) {
+    motionBtn.addEventListener('click', function () {
+      setMotion(!root.classList.contains('motion-paused'));
+    });
+  }
+
+  /* ---------- copy buttons ---------- */
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); resolve(); } catch (err) { reject(err); }
+      document.body.removeChild(ta);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy[data-copy]'), function (btn) {
+    var idle = btn.textContent;
+    btn.addEventListener('click', function () {
+      copyText(btn.getAttribute('data-copy')).then(function () {
+        btn.textContent = '已复制';
+      }).catch(function () {
+        btn.textContent = '请手动复制';
+      }).then(function () {
+        setTimeout(function () { btn.textContent = idle; }, 1600);
+      });
+    });
+  });
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* ---------- toolkit tabs (all panels stay visible without JS) ---------- */
+  var tabs = document.getElementById('toolkitTabs');
+  if (tabs) {
+    var tabBtns = tabs.querySelectorAll('.tab-btn');
+    var panels = tabs.querySelectorAll('.tab-panel');
+    function selectTab(name) {
+      Array.prototype.forEach.call(tabBtns, function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-tab') === name ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(panels, function (p) {
+        if (p.getAttribute('data-panel') === name) p.removeAttribute('hidden');
+        else p.setAttribute('hidden', '');
+      });
+    }
+    Array.prototype.forEach.call(tabBtns, function (b) {
+      b.addEventListener('click', function () { selectTab(b.getAttribute('data-tab')); });
+    });
+    selectTab('refs');
+  }
+
+  /* ---------- REFIT / DRAFT / AUDIT mode picker ---------- */
+  var MODES = {
+    refit: {
+      title: 'REFIT · 保留原文的翻新（默认）',
+      when: '<strong>已有 README</strong>，想美化 / 排版 / 加插图 / 整理徽章 / 深色适配',
+      rule: '<strong>内容锁</strong>：只做 P0 呈现 + P1 增量；P2 文本修改先征得同意',
+      out: '新 README + 可选 <code>assets/editorial/*</code> + 内容锁与变更报告'
+    },
+    draft: {
+      title: 'DRAFT · 没有 README 时从零写',
+      when: '没有 README，或用户明确要求「按仓库写一份」',
+      rule: '只写<strong>仓库可证实的事实</strong>；未知进 Needs confirmation，不编造',
+      out: '<code>README.md</code> + <code>repo-brief.md</code>'
+    },
+    audit: {
+      title: 'AUDIT · 只读体检',
+      when: '只想看问题 / 打分，不改文件',
+      rule: '<strong>只读</strong>，不动仓库里的任何文件',
+      out: '评分 + FAIL / WARN + 优化顺序'
+    }
+  };
+  var modeBtns = document.querySelectorAll('.mode-btn');
+  var modePanel = document.getElementById('modePanel');
+  function selectMode(name) {
+    var m = MODES[name];
+    if (!m || !modePanel) return;
+    Array.prototype.forEach.call(modeBtns, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-mode') === name ? 'true' : 'false');
+    });
+    modePanel.innerHTML =
+      '<p class="mode-title">' + m.title + '</p>' +
+      '<div class="mode-rows">' +
+      '<div class="mode-row"><small>什么时候用</small><b>' + m.when + '</b></div>' +
+      '<div class="mode-row"><small>文字规则</small><b>' + m.rule + '</b></div>' +
+      '<div class="mode-row"><small>主产物</small><b>' + m.out + '</b></div>' +
+      '</div>';
+  }
+  Array.prototype.forEach.call(modeBtns, function (b) {
+    b.addEventListener('click', function () { selectMode(b.getAttribute('data-mode')); });
+  });
+
+  /* ---------- 80-direction atlas explorer (parsed from illustration-atlas.md) ---------- */
+  var atlasEl = document.getElementById('atlasData');
+  var famsBox = document.getElementById('atlasFams');
+  var metaBox = document.getElementById('atlasMeta');
+  var gridBox = document.getElementById('atlasGrid');
+  if (atlasEl && famsBox && metaBox && gridBox) {
+    var ATLAS = [];
+    try { ATLAS = JSON.parse(atlasEl.textContent); } catch (e) { ATLAS = []; }
+    function showFamily(letter) {
+      var fam = null;
+      for (var i = 0; i < ATLAS.length; i++) if (ATLAS[i].letter === letter) fam = ATLAS[i];
+      if (!fam) return;
+      Array.prototype.forEach.call(famsBox.children, function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-fam') === letter ? 'true' : 'false');
+      });
+      metaBox.innerHTML = '<h3>' + esc(fam.letter) + ' · ' + esc(fam.zh) + '</h3><span>' + esc(fam.en) + ' · 8 种</span>';
+      gridBox.innerHTML = fam.items.map(function (it) {
+        return '<article class="dir">' +
+          '<div class="top"><span class="id">' + esc(it.id) + '</span><h4>' + esc(it.zh) + '</h4></div>' +
+          '<span class="en">' + esc(it.en) + '</span>' +
+          '<p>' + esc(it.gist) + '</p>' +
+          '<span class="ref">参照气质：' + esc(it.ref) + '</span>' +
+          '</article>';
+      }).join('');
+    }
+    if (ATLAS.length) {
+      famsBox.innerHTML = ATLAS.map(function (f, i) {
+        return '<button class="fam-btn" type="button" data-fam="' + esc(f.letter) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"><b>' + esc(f.letter) + '</b>' + esc(f.zh) + '</button>';
+      }).join('');
+      Array.prototype.forEach.call(famsBox.children, function (b) {
+        b.addEventListener('click', function () { showFamily(b.getAttribute('data-fam')); });
+      });
+      showFamily('A');
+    }
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  var reveal = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    Array.prototype.forEach.call(reveal, function (el) { io.observe(el); });
+  } else {
+    Array.prototype.forEach.call(reveal, function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- scroll progress + nav spy ---------- */
+  var progress = document.getElementById('progress');
+  var navLinks = document.querySelectorAll('.nav a');
+  var sections = [];
+  Array.prototype.forEach.call(navLinks, function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var sec = document.getElementById(id);
+    if (sec) sections.push({ id: id, el: sec, link: a });
+  });
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var y = window.scrollY || doc.scrollTop || 0;
+    if (progress) progress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
+    var current = null;
+    var mark = y + 120;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].el.offsetTop <= mark) current = sections[i].id;
+    }
+    for (var j = 0; j < sections.length; j++) {
+      if (sections[j].id === current) sections[j].link.classList.add('active');
+      else sections[j].link.classList.remove('active');
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+
+</script>
+</body>
+</html>
