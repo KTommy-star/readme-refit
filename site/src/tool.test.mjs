@@ -29,3 +29,15 @@ test('project links to a local tool without loading a vendor bundle on entry', (
   assert.match(tool, /type="module" src="app.js"/)
   assert.doesNotMatch(tool, /<script[^>]+src="(?:https?:|vendor\/)/)
 })
+
+test('keeps a hand-written contents list, flags unmatched preview anchors and ignores fenced examples', async () => {
+  const options = { depth: 3, art: 'none' }
+  for (const heading of ['Table of content', 'Table of contents', '📎 目录']) {
+    const input = '# Demo\n\n## ' + heading + '\n\n- [Topic](#topic)\n- [Old](#gone)\n\n## Topic\n'
+    const res = await refit(input, options)
+    assert.equal(res.output, input)
+    assert.equal(res.tocCount, 0)
+    assert.match(res.issues.join(''), /#gone/)
+  }
+  assert.equal((await refit('# Demo\n\n~~~\n## Contents\n~~~\n## Topic\n', options)).tocCount, 1)
+})

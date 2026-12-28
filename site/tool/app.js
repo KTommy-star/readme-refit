@@ -111,10 +111,17 @@ function output() {
   $('changes').textContent = [
     '移除本次新增区块后比对 SHA-256。',
     '新增 ' + tocCount + ' 条目录链接' + (useArt ? '和一组双主题插画。' : '。'),
+    ...(result.keptContents ? ['已保留原有目录，未重复添加。'] : []),
     ...issues,
   ].join(' ')
   $('changes').classList.toggle('warn', !!issues.length)
-  $('summary').textContent = issues[0] || (useArt ? '插画随 ZIP 下载。' : '原有资源路径保持不变。')
+  $('summary').textContent =
+    issues[0] ||
+    (result.keptContents
+      ? '已保留原有目录，未重复添加。'
+      : useArt
+        ? '插画随 ZIP 下载。'
+        : '原有资源路径保持不变。')
   $('markdown').value = output
   paint()
   $('audit').innerHTML =
@@ -200,9 +207,17 @@ $('preview').onclick = (e) => {
   } catch {
     return
   }
-  const section = $(id)
-  if (!section || !$('preview').contains(section)) return notify('预览中未找到此锚点。')
+  let section = $(id)
   const frame = $('preview')
+  if (!section || !frame.contains(section)) {
+    const label = a.textContent.trim().toLowerCase()
+    const matches = [...frame.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(
+      (h) => h.textContent.trim().toLowerCase() === label,
+    )
+    if (!label || matches.length !== 1) return notify('预览中未找到此锚点。')
+    section = matches[0]
+    notify('原锚点未匹配，预览已按标题定位。请核对原文链接。')
+  }
   frame.scrollTop += section.getBoundingClientRect().top - frame.getBoundingClientRect().top - 12
 }
 $('views').onclick = (e) => {

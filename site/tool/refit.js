@@ -196,15 +196,25 @@ export async function refit(input, { depth, art }) {
   const newline = input.match(/\r\n|\n|\r/)?.[0] || '\n'
   const existing = before.tokens.some((t) => t.type === 'html_block' && t.content.includes(start))
   const headings = before.headings.filter((h) => h.level > 1 && h.level <= depth && h.label && h.id)
-  const toc = headings.map(
-    (h) =>
-      '  '.repeat(h.level - 2) +
-      '- [' +
-      h.label.replace(/([\\[\]<>*_~\x60])/g, '\\$1') +
-      '](#' +
-      encodeURIComponent(h.id) +
-      ')',
-  )
+  const manual =
+    !existing &&
+    before.headings.some(
+      (h) =>
+        /^(?:table of contents?|contents|目录|目錄)$/i.test(
+          h.label.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''),
+        ) && before.links.some((link) => link?.startsWith('#')),
+    )
+  const toc = manual
+    ? []
+    : headings.map(
+        (h) =>
+          '  '.repeat(h.level - 2) +
+          '- [' +
+          h.label.replace(/([\\[\]<>*_~\x60])/g, '\\$1') +
+          '](#' +
+          encodeURIComponent(h.id) +
+          ')',
+      )
   const useArt = !existing && artNames[art] && !input.includes(file + '.svg')
   const picture = useArt
     ? [
@@ -233,7 +243,7 @@ export async function refit(input, { depth, art }) {
     : ''
   const output = input.slice(0, at) + addition + input.slice(at)
   const restored = output.slice(0, at) + output.slice(at + addition.length)
-  const after = scan(output)
+  const after = addition ? scan(output) : before
   const original = await digest(input)
   const lock = {
     schema: 'readme-refit/browser-v1',
@@ -245,8 +255,24 @@ export async function refit(input, { depth, art }) {
     stats: before.stats,
   }
   const issues = []
+  const keptContents = manual && depth
+  const targets = new Set(after.headings.map((h) => h.id))
+  const missing = new Set(
+    after.links.filter((url) => url?.startsWith('#') && url.length > 1 && !targets.has(decode(url.slice(1)))),
+  )
+  if (missing.size)
+    issues.push(
+      '预览中有 ' +
+        missing.size +
+        ' 个锚点未匹配到章节，请核对 ' +
+        [...missing]
+          .slice(0, 3)
+          .map((url) => url.slice(0, 60))
+          .join('、') +
+        '。',
+    )
   if (existing) issues.push('已检测到装帧区块，保留现状。请使用原始文件重新设置。')
-  if (!existing && depth && !headings.length) issues.push('没有匹配的二、三级标题，未添加目录。')
+  if (!existing && !manual && depth && !headings.length) issues.push('没有匹配的二、三级标题，未添加目录。')
   if (!existing && art !== 'none' && !useArt) issues.push('原文已引用同名插画，未覆盖。')
   if (before.openFence) issues.push('原文有未闭合代码围栏，请检查。')
   const safePreview = md.renderer.render(after.tokens, md.options, { picture, image: 'refit-local-art' })
@@ -260,5 +286,6 @@ export async function refit(input, { depth, art }) {
     useArt: !!useArt,
     tocCount: existing ? 0 : toc.length,
     issues,
+    keptContents: Boolean(keptContents),
   }
 }
